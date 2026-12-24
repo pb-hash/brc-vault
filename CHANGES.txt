@@ -4,6 +4,25 @@ Version numbers: last number for fixes and wording, middle number for new
 features, first number for changes to file formats or the security model.
 Test builds carry "-test.N" and are never published.
 
+1.3.0 (in progress, Dec 24, 2026)
+  - Only test it: in Restore, check that a backup really opens with your
+    password without restoring anything. The key is compared with the address,
+    wiped, and never shown or saved. A backup that was changed fails.
+  - Suggest a strong password: six random words, shown so you can write them
+    down, and masked again when the wallet is locked. 66 bits, from the same
+    word list as recovery words, but six words can't be mistaken for 12 or 24.
+  - Name a backup, if you have several. The name goes in the file's name and
+    on the paper, never inside the backup, so the backup format is unchanged.
+  - Remind me to test it in 6 months: saves a calendar file. It names no
+    address and no wallet, and nothing is sent.
+  - Light and dark. The paper is always black on white, on screen and printed.
+  - Fixed: on a phone, the boxes in Restore ran past the card's right edge, and
+    中文 broke onto two lines in the top bar.
+  - Easier to read: weak grey and brown text is darker, checked on every tab in
+    both themes.
+  - Nothing about how a backup is locked has changed: old backups open here,
+    and new ones open in older versions.
+
 1.2.0 (Nov 7, 2026)
   - 中文: an English / 中文 button in the top bar shows the whole page in
     Simplified Chinese, including the paper backup's instructions. A browser

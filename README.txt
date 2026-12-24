@@ -13,7 +13,8 @@ Tested in Chrome on desktop and Safari on iPhone.
 English / 中文: the button in the top bar switches the page to Simplified Chinese.
 It changes only the words shown, never keys, addresses, codes or what you type.
 
-BRC Works: Vault · Pulse (the live BrowserCoin network dashboard,
+BRC Works: Vault · Post (sealed letters, signatures and postmarks,
+https://brc-post.github.io/) · Pulse (the live BrowserCoin network dashboard,
 https://pb-hash.github.io/brc-pulse/).
 Independent tools by pb-hash. Not part of the official BrowserCoin project.
 
@@ -26,9 +27,10 @@ Back up:  load the wallet file from BrowserCoin (browsercoin.org/app, then
 Restore:  load the backup file or type the paper code, enter the password, and
           get a wallet file that BrowserCoin's Settings > Import key... accepts.
           It also opens 24 recovery words and password-protected files from the
-          BRC Wallet desktop app.
+          BRC Wallet desktop app. Only test it checks that a backup opens with
+          your password, then wipes the key without showing or saving anything.
 New wallet: choose what it's for (holding coins, or a mailbox key for BRC
-          Seal) and a password, and press Make my wallet. The key is made,
+          Post) and a password, and press Make my wallet. The key is made,
           locked, test-opened and wiped from the page in one step: it is never
           shown or saved unlocked, and the backup is the only copy. Open it in
           Restore when you want a wallet file for BrowserCoin's Import key...

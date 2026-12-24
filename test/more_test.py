@@ -46,6 +46,7 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=w_, height=800))
         for t in ['backup', 'restore', 'new']:
             p.click(f'#tab-{t}'); o = p.evaluate('document.documentElement.scrollWidth - innerWidth'); assert o <= 0, (w_, t, o)
+            cut = p.evaluate("(() => { const c = document.querySelector('.card').getBoundingClientRect(); return [...document.querySelectorAll('.card *')].filter((e) => e.getBoundingClientRect().width && e.getBoundingClientRect().right > c.right + 1).map((e) => e.id || e.className); })()"); assert not cut, (w_, t, cut)
     ok('the theme is remembered, and every tab fits from 320 to 1,280 pixels')
     p.set_viewport_size(dict(width=390, height=844)); p.click('#tab-restore'); p.screenshot(path=str(OUT / 'phone.png')); assert not errors, errors; ok('no page errors'); b.close()
 print(n, '1.3.0 page checks passed')

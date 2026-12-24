@@ -1422,7 +1422,7 @@ setMessage($('#b-pw-hint'), '');
 // Suggested passwords: put in both boxes and shown, so it can be written down before anything is locked.
 for (const k of ['b', 'n']) {
   $(`#${k}-suggest`).addEventListener('click', () => {
-    if ($(`#${k}-password`).disabled) return;
+    if ($(`#${k}-password`).disabled || (k === 'b' && backup.busy)) return;
     const pw = core.suggestPassword();
     for (const id of ['password', 'confirm']) { const f = $(`#${k}-${id}`); f.type = 'text'; f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); }
     const eye = $(`[data-reveal="${k}-password ${k}-confirm"]`); eye.textContent = 'Hide'; eye.setAttribute('aria-label', 'Hide password');

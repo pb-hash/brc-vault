@@ -19,7 +19,7 @@
   --sunken: #f0f2f5;
   --ink: #101318;
   --ink-2: #3a414c;
-  --muted: #69717d;
+  --muted: #5d6470;
   --hairline: #e3e6eb;
   --hairline-strong: #d3d8df;
   --brand: #5956fd;
@@ -55,7 +55,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--canvas) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; }
 .topbar.is-scrolled { border-bottom-color: var(--hairline); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; }
-.brand { display: flex; align-items: center; gap: 0.6rem; color: #353535; }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--mark, #353535); }
 .brand .mark { width: 2.15rem; height: 2.15rem; display: block; flex: none; }
 /* Wordmark: BRC light, VAULT bold, tracked tight, as in the logo. */
 .wordmark { font-size: 1.22rem; line-height: 1; letter-spacing: -0.066em; text-transform: uppercase; white-space: nowrap; }
@@ -65,7 +65,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* BRC Works switcher, shared with BRC Pulse. */
 .family { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 11px; background: var(--sunken); border: 1px solid var(--hairline); }
 .family a, .family .cur { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px; border-radius: 8px; color: var(--muted); text-decoration: none; }
-.family svg { width: 17px; height: 17px; display: block; flex: none; color: #353535; }
+.family svg { width: 17px; height: 17px; display: block; flex: none; color: var(--mark, #353535); }
 .family .wordmark { font-size: 0.82rem; }
 .family .cur { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 19, 24, 0.08), 0 2px 8px rgba(16, 19, 24, 0.05); }
 .family a:hover { color: var(--ink); }
@@ -129,7 +129,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .step[data-state="done"]::before { background: var(--vault); opacity: 0.35; }
 .step h2 { margin: 0.2rem 0 0; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; }
 .step-sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.93rem; }
-.step[data-state="waiting"] h2, .step[data-state="waiting"] .step-sub { color: #9aa1ab; }
+.step[data-state="waiting"] h2, .step[data-state="waiting"] .step-sub { color: #6f7783; }
 .step[data-state="waiting"] .step-content, .step[data-collapsed] .step-content { display: none; }
 .step-summary { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .step:not([data-collapsed]) .step-summary { display: none; }
@@ -170,9 +170,9 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .meter[data-level="3"] i:nth-child(-n+3) { background: var(--vault-bright); }
 .meter[data-level="4"] i { background: var(--vault); }
 
-.check { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1.1rem; padding: 0.85rem 0.95rem; background: var(--caution-tint); border-radius: var(--radius-sm); font-size: 0.9rem; color: #5c3d06; cursor: pointer; }
+.check { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1.1rem; padding: 0.85rem 0.95rem; background: var(--caution-tint); border-radius: var(--radius-sm); font-size: 0.9rem; color: var(--caution); cursor: pointer; }
 .check-plain { background: var(--sunken); color: var(--ink-2); }
-.check-danger { background: var(--danger-tint); color: #6e1e12; }
+.check-danger { background: var(--danger-tint); color: var(--danger); }
 .check input { flex: none; margin: 0.15rem 0 0; width: 1.05rem; height: 1.05rem; accent-color: var(--ink); }
 
 /* ---------- Data display ---------- */
@@ -223,7 +223,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 /* ---------- Success: the one orchestrated moment ---------- */
 .success { margin-top: 0.4rem; text-align: center; padding: 1.5rem 0 0.25rem; }
 /* ---------- The logo moment: the brand mark comes to life on lock and unlock ---------- */
-.logo-moment { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 0.7rem; color: #353535; }
+.logo-moment { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 0.7rem; color: var(--mark, #353535); }
 .lm-mark { position: relative; width: 5rem; height: 5rem; }
 .lm-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .lm-mark .lm-dot, .lm-mark .lm-v { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -281,7 +281,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .tips { margin: 1.25rem 0 0; padding: 0; list-style: none; text-align: left; display: grid; gap: 0.55rem; }
 .tips li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.6rem; font-size: 0.9rem; color: var(--ink-2); }
 .tips li svg { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; color: var(--vault); }
-.tips li.caution { color: #5c3d06; }
+.tips li.caution { color: var(--caution); }
 .tips li.caution svg { color: var(--caution); }
 
 .divider { height: 1px; background: var(--hairline); margin: 1.75rem -1.5rem 0; }
@@ -299,7 +299,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .sound-toggle[aria-pressed="false"] .wave { opacity: 0; }
 .sound-toggle .mute { opacity: 0; transition: opacity 0.2s var(--ease); }
 .sound-toggle[aria-pressed="false"] .mute { opacity: 1; }
-.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-top: 1px solid var(--hairline); background: #fbfbfc; font-size: 0.85rem; color: var(--muted); }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-top: 1px solid var(--hairline); background: color-mix(in srgb, var(--surface) 70%, var(--canvas)); font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- Trust row ---------- */
 .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin: 3.5rem 0 0; }
@@ -319,7 +319,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .tech-body pre { margin: 0.75rem 0 0; padding: 1rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-md); font: 0.78rem/1.6 var(--mono); }
 .tech-body code { font-family: var(--mono); font-size: 0.85em; overflow-wrap: anywhere; background: var(--sunken); padding: 0.05rem 0.3rem; border-radius: 4px; }
 
-.frame-warning { margin: 1.25rem 0 0; padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--caution-tint); color: #5c3d06; font-size: 0.92rem; }
+.frame-warning { margin: 1.25rem 0 0; padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--caution-tint); color: var(--caution); font-size: 0.92rem; }
 /* ---------- Intake: choose a file or paste ---------- */
 .intake { margin-top: 0.9rem; }
 .intake-choices { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.6rem; }
@@ -495,13 +495,17 @@ body.is-previewing { overflow: hidden; }
 .tested { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--radius-md); background: var(--vault-tint, var(--brand-tint)); } .tested h3 { margin: 0; font-size: 1.05rem; } .tested p { margin: 0.35rem 0 0; font-size: 0.92rem; color: var(--ink-2); } .tested[hidden] { display: none; }
 .name-field { margin-top: 1.1rem; }
 @media screen {
-  :root[data-theme="dark"] { --canvas: #0f1115; --surface: #171a20; --sunken: #1d2128; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #979eaa; --hairline: #252a33; --hairline-strong: #363d49; --brand: #7d7aff; --brand-deep: #a09eff; --brand-tint: #23234a; --vault: #2aa37c; --vault-bright: #34c495; --vault-tint: #10281f; --danger: #f2735e; --danger-tint: #321612; --caution: #e5a845; --caution-tint: #2b2211; color-scheme: dark; }
+  :root[data-theme="dark"] { --mark: #e8eaee; --canvas: #0f1115; --surface: #171a20; --sunken: #1d2128; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #979eaa; --hairline: #252a33; --hairline-strong: #363d49; --brand: #7d7aff; --brand-deep: #a09eff; --brand-tint: #23234a; --vault: #2aa37c; --vault-bright: #34c495; --vault-tint: #10281f; --danger: #f2735e; --danger-tint: #321612; --caution: #e5a845; --caution-tint: #2b2211; color-scheme: dark; }
   :root[data-theme="dark"] .btn-primary { background: var(--ink); color: #101318; } :root[data-theme="dark"] .btn-primary:hover:not(:disabled) { background: #fff; }
   :root[data-theme="dark"] .toast { background: #eef0f4; color: #101318; }
   :root[data-theme="dark"] .which { background: var(--caution-tint); border-color: #5a4718; }
-  :root[data-theme="dark"] .pp-paper { --canvas: #f5f6f8; --surface: #ffffff; --sunken: #f0f2f5; --ink: #101318; --ink-2: #3a414c; --muted: #69717d; --hairline: #e3e6eb; --hairline-strong: #d3d8df; --brand: #5956fd; --brand-deep: #4340e0; --brand-tint: #eeeeff; --vault: #0d7a5f; --vault-bright: #15a37f; --vault-tint: #e6f4ef; --danger: #b8321c; --danger-tint: #fbece8; --caution: #8c5800; --caution-tint: #fbf3e2; color: #101318; color-scheme: light; }
+  :root[data-theme="dark"] .pp-paper { --mark: #353535; --canvas: #f5f6f8; --surface: #ffffff; --sunken: #f0f2f5; --ink: #101318; --ink-2: #3a414c; --muted: #5d6470; --hairline: #e3e6eb; --hairline-strong: #d3d8df; --brand: #5956fd; --brand-deep: #4340e0; --brand-tint: #eeeeff; --vault: #0d7a5f; --vault-bright: #15a37f; --vault-tint: #e6f4ef; --danger: #b8321c; --danger-tint: #fbece8; --caution: #8c5800; --caution-tint: #fbf3e2; color: #101318; color-scheme: light; }
 }
-@media (max-width: 400px) { .topbar-right { gap: 0.3rem; } }
+/* Phones: the switcher already shows which tool this is, so the big name steps aside; and nothing in a step may push past the card. */
+@media (max-width: 480px) { .topbar .brand .wordmark { display: none; } .topbar-right { gap: 0.4rem; } .lang-toggle { white-space: nowrap; } }
+.step > div:last-child, .step-content, .step-content > * { min-width: 0; max-width: 100%; }
+.intake-choices > * { min-width: 0; } .drop-text, .choice > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .intake .intake-choices { grid-template-columns: minmax(0, 1fr); } .intake .intake-choices > * { grid-column: 1 / -1; } }
 
 /* ---------- Print: only the paper sheet, when one is open ---------- */
 /* No page margin, so browsers have no room to add their own header and footer
@@ -530,7 +534,7 @@ body.is-previewing { overflow: hidden; }
         <nav class="family" aria-label="BRC Works">
           <span class="cur" aria-current="page"><svg viewBox="/*__MARK_VIEW__*/" aria-hidden="true">/*__MARK__*/</svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Vault</span></span></span>
           <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Post, sealed letters, signatures and postmarks"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><rect x="361.5" y="143.9" width="1208.2" height="1208.2" rx="198.7" fill="none" stroke="currentColor" stroke-width="107.8"/><path d="M544.8 430.0L965.6 790.0L1386.4 430.0" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.6" cy="820.0" r="190.0" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Post</span></span></a>
-          <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Pulse, the live network dashboard"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><defs><mask id="pvd" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><circle cx="1272.4" cy="800" r="148" fill="#000"/></mask><mask id="pvf" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><path d="M830.0 470.0 L980.0 1135.0 L1100.0 800.0" fill="none" stroke="#000" stroke-width="192" stroke-miterlimit="6"/></mask></defs><g mask="url(#pvf)"><path d="M965.6 143.9H1371A198.7 198.7 0 0 1 1569.7 342.6V1153.4A198.7 198.7 0 0 1 1371 1352.1H560.2A198.7 198.7 0 0 1 361.5 1153.4V342.6A198.7 198.7 0 0 1 560.2 143.9Z" fill="none" stroke="#5956FD" stroke-width="107.8"/></g><g mask="url(#pvd)" fill="none" stroke-miterlimit="6"><path d="M544.8 800.0 L720.0 800.0 L830.0 470.0 L980.0 1135.0 L1100.0 800.0 L1215.0 800.0" stroke="#111114" stroke-width="124"/><path d="M544.8 769.0 L697.7 769.0 L835.8 354.7 L986.8 1024.2 L1078.2 769.0 L1215.0 769.0" stroke="#3a3a3a" stroke-width="62.0"/></g><circle cx="1272.4" cy="800" r="114" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Pulse</span></span></a>
+          <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Pulse, the live network dashboard"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><defs><mask id="pvd" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><circle cx="1272.4" cy="800" r="148" fill="#000"/></mask><mask id="pvf" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><path d="M830.0 470.0 L980.0 1135.0 L1100.0 800.0" fill="none" stroke="#000" stroke-width="192" stroke-miterlimit="6"/></mask></defs><g mask="url(#pvf)"><path d="M965.6 143.9H1371A198.7 198.7 0 0 1 1569.7 342.6V1153.4A198.7 198.7 0 0 1 1371 1352.1H560.2A198.7 198.7 0 0 1 361.5 1153.4V342.6A198.7 198.7 0 0 1 560.2 143.9Z" fill="none" stroke="#5956FD" stroke-width="107.8"/></g><g mask="url(#pvd)" fill="none" stroke-miterlimit="6"><path d="M544.8 800.0 L720.0 800.0 L830.0 470.0 L980.0 1135.0 L1100.0 800.0 L1215.0 800.0" stroke="currentColor" stroke-width="124"/><path d="M544.8 769.0 L697.7 769.0 L835.8 354.7 L986.8 1024.2 L1078.2 769.0 L1215.0 769.0" stroke="currentColor" stroke-width="62.0"/></g><circle cx="1272.4" cy="800" r="114" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Pulse</span></span></a>
         </nav>
         <button type="button" class="tb-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="th-half" d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/><circle class="th-full" cx="10" cy="10" r="4" fill="currentColor"/></svg></button>
         <button type="button" class="lang-toggle" data-lang-toggle lang="zh-CN" aria-label="切换到中文" title="中文（简体）">中文</button>
