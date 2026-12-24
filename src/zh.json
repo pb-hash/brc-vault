@@ -395,96 +395,53 @@
 "Choose your wallet file": "选择你的钱包文件",
 "Paste the wallet file's contents, a private key, or 24 recovery words": "粘贴钱包文件内容、私钥或 24 个助记词",
 "Paste wallet file contents, a private key, or recovery words": "粘贴钱包文件内容、私钥或助记词",
-"Type or paste a paper backup code": "输入或粘贴纸质备份码"
+"Type or paste a paper backup code": "输入或粘贴纸质备份码",
+"Suggest a strong password": "帮我生成一个强密码",
+"Suggest another": "换一个",
+"Write it down or save it in your password manager now, before you go on. It's a password, not recovery words: it opens nothing without this backup.": "请先把它写下来或存进密码管理器，再继续。它是密码，不是助记词：没有这份备份，它什么也打不开。",
+"Only test it": "只测试一下",
+"Testing…": "正在测试…",
+"Not restoring today? {0} checks that the backup opens with your password, then wipes the key. Nothing is shown or saved.": "今天不需要恢复？{0}会检查备份能否用你的密码打开，然后清除密钥。不会显示或保存任何内容。",
+"This backup works": "这份备份有效",
+"Your password opens it, and the key inside belongs to the address above. The key was wiped from this page straight away.": "你的密码可以打开它，里面的密钥也确实属于上面的地址。密钥已立即从页面清除。",
+"Remind me to test it again": "提醒我再次测试",
+"Test another backup": "测试另一份备份",
+"Remind me to test it in 6 months": "6 个月后提醒我测试",
+"Name it, if you have several {0}": "如果有好几份，可以起个名字{0}",
+"(optional)": "（可选）",
+"Desktop miner": "台式矿机",
+"Goes in the file's name and on the paper, where anyone can read it. It isn't part of the backup itself.": "名字会出现在文件名和纸上，任何人都能看到。它不是备份内容的一部分。",
+"Test my BRC Vault backup": "测试我的 BRC Vault 备份",
+"Open BRC Vault, load the backup in Restore, and press Only test it.": "打开 BRC Vault，在“恢复”中载入备份，然后点“只测试一下”。",
+"Open the file to add it to your calendar": "打开这个文件，把提醒加入日历",
+"The key inside doesn't match the address on this backup. Don't rely on it: make a new backup.": "里面的密钥与备份上的地址不符。不要依赖它：请重新备份。",
+"Theme": "主题",
+"Theme: same as your device": "主题：跟随设备",
+"Theme: light": "主题：浅色",
+"Theme: dark": "主题：深色"
 },
 "p": [
-[
-"%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5",
-"%4 请保密 已用密码加密的备份代码 没有你的密码就无法使用。用 BRC Vault 扫描，或逐行输入，每行带上括号里的校验码。手机相机应用读不了它，这是有意设计的。%5"
-],
-[
-"The print window didn't open. Press %1 to print this sheet. If that doesn't work either, open brc-vault.html directly in your browser, not in an app's preview.",
-"打印窗口没有打开。按 %1 打印这一页。如果还是不行，请直接在浏览器中打开 brc-vault.html，而不是在某个应用的预览里打开。"
-],
-[
-"%6 About the password It is not on this page and cannot be recovered. If it is forgotten, these coins are gone. Store it separately from this sheet.",
-"%6 关于密码 密码不在这张纸上，也无法找回。一旦忘记，这些币就没了。请把密码和这张纸分开保存。"
-],
-[
-"%4 Never share Private key This is the wallet itself. Type every line with its check in brackets; the last line checks the key against the address. %5",
-"%4 切勿分享 私钥 这就是钱包本身。逐行输入，每行带上括号里的校验码；最后一行会核对私钥与地址是否匹配。%5"
-],
-[
-"Never share 24 recovery words The same wallet as standard recovery words. They restore in BRC Vault and in the BRC Wallet Android app. %6",
-"切勿分享 24 个助记词 与标准助记词是同一个钱包。可以在 BRC Vault 和 BRC Wallet Android 应用中恢复。%6"
-],
-[
-"%2 Safe to share Wallet address Use it to receive coins or look up the balance. This is not a key and can't restore the wallet. %3",
-"%2 可以分享 钱包地址 用于收款或查询余额。这不是私钥，无法恢复钱包。%3"
-],
-[
-"Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.",
-"代码第 %1 行有输入错误：与它的校验 [%2] 不符。请把这一行和纸上的内容对照，留意 0/D 和 8/B。"
-],
-[
-"%2 Safe to share Wallet address Use it to receive coins. This is not a key and can't restore the wallet. %3",
-"%2 可以分享 钱包地址 用于收款。这不是私钥，无法恢复钱包。%3"
-],
-[
-"This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.",
-"这个 BRC Wallet 文件的版本（%1）BRC Vault 无法识别；它只能读取版本 2。"
-],
-[
-"Word %1 isn't on the recovery word list. Check its spelling against the paper.",
-"第 %1 个词不在助记词列表中。请对照纸上的内容检查拼写。"
-],
-[
-"with r = %N1 p = %N2 are accepted, so a crafted backup can't freeze the page.",
-"且 r = %N1 p = %N2 的参数，因此恶意构造的备份无法让页面卡死。"
-],
-[
-"At least %1 characters. A short sentence you'll remember works well.",
-"至少 %1 个字符。用一句你记得住的短句就很好。"
-],
-[
-"This backup is version %1; this copy of BRC Vault reads version %2.",
-"这个备份是版本 %1；当前这份 BRC Vault 读取的是版本 %2。"
-],
-[
-"That is %1 words. BrowserCoin recovery words are a list of 24.",
-"这是 %1 个词。BrowserCoin 助记词一共是 24 个。"
-],
-[
-"The %1 in this backup is damaged (expected %2 hex characters).",
-"此备份中的%1已损坏（应为 %2 个十六进制字符）。"
-],
-[
-"Your password is stretched with scrypt (N = %N1",
-"你的密码会用 scrypt 进行加强（N = %N1"
-],
-[
-"Expected %1 bytes (%2 hex characters), got %3.",
-"应为 %1 字节（%2 个十六进制字符），实际为 %3。"
-],
-[
-"The %1 in this backup code are damaged.",
-"此备份码中的%1已损坏。"
-],
-[
-"The receipt's \"%1:\" line is missing.",
-"回执中缺少 \"%1:\" 这一行。"
-],
-[
-"Use at least %1 characters.",
-"请至少使用 %1 个字符。"
-],
-[
-"Made %1Stored at%2",
-"制作于 %1存放于%2"
-],
-[
-"copy printed %1",
-"已打印副本 %1"
-]
+["%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5", "%4 请保密 已用密码加密的备份代码 没有你的密码就无法使用。用 BRC Vault 扫描，或逐行输入，每行带上括号里的校验码。手机相机应用读不了它，这是有意设计的。%5"],
+["The print window didn't open. Press %1 to print this sheet. If that doesn't work either, open brc-vault.html directly in your browser, not in an app's preview.", "打印窗口没有打开。按 %1 打印这一页。如果还是不行，请直接在浏览器中打开 brc-vault.html，而不是在某个应用的预览里打开。"],
+["%6 About the password It is not on this page and cannot be recovered. If it is forgotten, these coins are gone. Store it separately from this sheet.", "%6 关于密码 密码不在这张纸上，也无法找回。一旦忘记，这些币就没了。请把密码和这张纸分开保存。"],
+["%4 Never share Private key This is the wallet itself. Type every line with its check in brackets; the last line checks the key against the address. %5", "%4 切勿分享 私钥 这就是钱包本身。逐行输入，每行带上括号里的校验码；最后一行会核对私钥与地址是否匹配。%5"],
+["Never share 24 recovery words The same wallet as standard recovery words. They restore in BRC Vault and in the BRC Wallet Android app. %6", "切勿分享 24 个助记词 与标准助记词是同一个钱包。可以在 BRC Vault 和 BRC Wallet Android 应用中恢复。%6"],
+["%2 Safe to share Wallet address Use it to receive coins or look up the balance. This is not a key and can't restore the wallet. %3", "%2 可以分享 钱包地址 用于收款或查询余额。这不是私钥，无法恢复钱包。%3"],
+["Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.", "代码第 %1 行有输入错误：与它的校验 [%2] 不符。请把这一行和纸上的内容对照，留意 0/D 和 8/B。"],
+["%2 Safe to share Wallet address Use it to receive coins. This is not a key and can't restore the wallet. %3", "%2 可以分享 钱包地址 用于收款。这不是私钥，无法恢复钱包。%3"],
+["This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.", "这个 BRC Wallet 文件的版本（%1）BRC Vault 无法识别；它只能读取版本 2。"],
+["Word %1 isn't on the recovery word list. Check its spelling against the paper.", "第 %1 个词不在助记词列表中。请对照纸上的内容检查拼写。"],
+["with r = %N1 p = %N2 are accepted, so a crafted backup can't freeze the page.", "且 r = %N1 p = %N2 的参数，因此恶意构造的备份无法让页面卡死。"],
+["At least %1 characters. A short sentence you'll remember works well.", "至少 %1 个字符。用一句你记得住的短句就很好。"],
+["This backup is version %1; this copy of BRC Vault reads version %2.", "这个备份是版本 %1；当前这份 BRC Vault 读取的是版本 %2。"],
+["That is %1 words. BrowserCoin recovery words are a list of 24.", "这是 %1 个词。BrowserCoin 助记词一共是 24 个。"],
+["The %1 in this backup is damaged (expected %2 hex characters).", "此备份中的%1已损坏（应为 %2 个十六进制字符）。"],
+["Your password is stretched with scrypt (N = %N1", "你的密码会用 scrypt 进行加强（N = %N1"],
+["Expected %1 bytes (%2 hex characters), got %3.", "应为 %1 字节（%2 个十六进制字符），实际为 %3。"],
+["The %1 in this backup code are damaged.", "此备份码中的%1已损坏。"],
+["The receipt's \"%1:\" line is missing.", "回执中缺少 \"%1:\" 这一行。"],
+["Use at least %1 characters.", "请至少使用 %1 个字符。"],
+["Made %1Stored at%2", "制作于 %1存放于%2"],
+["copy printed %1", "已打印副本 %1"]
 ]
 }

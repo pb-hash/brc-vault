@@ -201,6 +201,19 @@ function associatedData(type, address, kdf, saltHex, ivHex) {
   );
 }
 
+/**
+ * A password nobody has to think up: six words from the BIP39 English list, joined by dashes. That is
+ * 66 bits of chance (2,048 divides 65,536 exactly, so every word is equally likely), and each guess
+ * costs a 128 MiB scrypt run. Six words can't be mistaken for a wallet's recovery words, which are 12 or 24.
+ */
+export function suggestPassword() {
+  const pick = new Uint16Array(6);
+  globalThis.crypto.getRandomValues(pick);
+  const out = [...pick].map((x) => BIP39_ENGLISH[x % 2048]).join('-');
+  pick.fill(0);
+  return out;
+}
+
 export function passwordProblems(password, confirm) {
   const problems = [];
   if (password.length < MIN_PASSWORD_LENGTH) problems.push(`Use at least ${MIN_PASSWORD_LENGTH} characters.`);

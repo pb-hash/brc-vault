@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- No network access at all: this page cannot load or send anything. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oSVpRFo5BDdmTUPkeD5cHP9cWtnkEITW6Qy8i8vq/ng='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BcgDg+/cCRdkSQm4t/WUuAoweSblbc+hWcUQyIAhGBA='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="color-scheme" content="light">
@@ -54,7 +54,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
 
 /* ---------- Top bar ---------- */
-.topbar { position: sticky; top: 0; z-index: 5; background: rgba(245, 246, 248, 0.82); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; }
+.topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--canvas) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; }
 .topbar.is-scrolled { border-bottom-color: var(--hairline); }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.75rem; }
 .brand { display: flex; align-items: center; gap: 0.6rem; color: #353535; }
@@ -449,6 +449,7 @@ body.is-dragging .card { box-shadow: var(--shadow-card), 0 0 0 3px var(--brand-t
 .ps-brand .mark { width: 10mm; height: 10mm; }
 .ps-brand .wordmark { font-size: 15pt; }
 .ps-kind { text-align: right; font-size: 9pt; color: #333; }
+.ps-name { display: block; margin-top: 2pt; color: #000; font-weight: 500; }
 .ps-kind strong { display: block; font-size: 15pt; color: #000; letter-spacing: -0.03em; font-weight: 600; }
 .ps-alarm { margin-top: 5mm; padding: 3.5mm 4mm; border: 1.6pt solid #000; border-radius: 2.5mm; font-weight: 600; font-size: 11pt; }
 .ps-panel { margin-top: 6mm; display: grid; grid-template-columns: 38mm 1fr; gap: 7mm; padding: 5mm; border: 0.6pt solid #9a9a9a; border-radius: 3mm; break-inside: avoid; }
@@ -488,6 +489,22 @@ body.is-previewing { overflow: hidden; }
   .pp-actions .btn { flex: 1; }
 }
 
+/* ---------- 1.3.0: theme, suggested password, test a backup ---------- */
+.tb-btn { display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none; padding: 0; border-radius: 50%; background: var(--surface); border: 1px solid var(--hairline); color: var(--ink-2); cursor: pointer; }
+.tb-btn svg { width: 1.05rem; height: 1.05rem; } .tb-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.th-full { display: none; } #theme[data-t="light"] .th-half, #theme[data-t="dark"] .th-half { display: none; } #theme[data-t="light"] .th-full { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; } #theme[data-t="dark"] .th-full { display: block; r: 7px; }
+.suggest { margin-top: 0.7rem; } .suggest .msg { margin-top: 0.5rem; } .test-note { margin: 0.7rem 0 0; font-size: 0.86rem; line-height: 1.5; color: var(--muted); } .test-note strong { color: var(--ink-2); font-weight: 500; }
+.tested { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--radius-md); background: var(--vault-tint, var(--brand-tint)); } .tested h3 { margin: 0; font-size: 1.05rem; } .tested p { margin: 0.35rem 0 0; font-size: 0.92rem; color: var(--ink-2); } .tested[hidden] { display: none; }
+.name-field { margin-top: 1.1rem; }
+@media screen {
+  :root[data-theme="dark"] { --canvas: #0f1115; --surface: #171a20; --sunken: #1d2128; --ink: #eef0f4; --ink-2: #c0c5ce; --muted: #979eaa; --hairline: #252a33; --hairline-strong: #363d49; --brand: #7d7aff; --brand-deep: #a09eff; --brand-tint: #23234a; --vault: #2aa37c; --vault-bright: #34c495; --vault-tint: #10281f; --danger: #f2735e; --danger-tint: #321612; --caution: #e5a845; --caution-tint: #2b2211; color-scheme: dark; }
+  :root[data-theme="dark"] .btn-primary { background: var(--ink); color: #101318; } :root[data-theme="dark"] .btn-primary:hover:not(:disabled) { background: #fff; }
+  :root[data-theme="dark"] .toast { background: #eef0f4; color: #101318; }
+  :root[data-theme="dark"] .which { background: var(--caution-tint); border-color: #5a4718; }
+  :root[data-theme="dark"] .pp-paper { --canvas: #f5f6f8; --surface: #ffffff; --sunken: #f0f2f5; --ink: #101318; --ink-2: #3a414c; --muted: #69717d; --hairline: #e3e6eb; --hairline-strong: #d3d8df; --brand: #5956fd; --brand-deep: #4340e0; --brand-tint: #eeeeff; --vault: #0d7a5f; --vault-bright: #15a37f; --vault-tint: #e6f4ef; --danger: #b8321c; --danger-tint: #fbece8; --caution: #8c5800; --caution-tint: #fbf3e2; color: #101318; color-scheme: light; }
+}
+@media (max-width: 400px) { .topbar-right { gap: 0.3rem; } }
+
 /* ---------- Print: only the paper sheet, when one is open ---------- */
 /* No page margin, so browsers have no room to add their own header and footer
    (page title, date, and the file path, which can include your user name). */
@@ -517,6 +534,7 @@ body.is-previewing { overflow: hidden; }
           <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Post, sealed letters, signatures and postmarks"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><rect x="361.5" y="143.9" width="1208.2" height="1208.2" rx="198.7" fill="none" stroke="currentColor" stroke-width="107.8"/><path d="M544.8 430.0L965.6 790.0L1386.4 430.0" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.6" cy="820.0" r="190.0" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Post</span></span></a>
           <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Pulse, the live network dashboard"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><defs><mask id="pvd" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><circle cx="1272.4" cy="800" r="148" fill="#000"/></mask><mask id="pvf" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><path d="M830.0 470.0 L980.0 1135.0 L1100.0 800.0" fill="none" stroke="#000" stroke-width="192" stroke-miterlimit="6"/></mask></defs><g mask="url(#pvf)"><path d="M965.6 143.9H1371A198.7 198.7 0 0 1 1569.7 342.6V1153.4A198.7 198.7 0 0 1 1371 1352.1H560.2A198.7 198.7 0 0 1 361.5 1153.4V342.6A198.7 198.7 0 0 1 560.2 143.9Z" fill="none" stroke="#5956FD" stroke-width="107.8"/></g><g mask="url(#pvd)" fill="none" stroke-miterlimit="6"><path d="M544.8 800.0 L720.0 800.0 L830.0 470.0 L980.0 1135.0 L1100.0 800.0 L1215.0 800.0" stroke="#111114" stroke-width="124"/><path d="M544.8 769.0 L697.7 769.0 L835.8 354.7 L986.8 1024.2 L1078.2 769.0 L1215.0 769.0" stroke="#3a3a3a" stroke-width="62.0"/></g><circle cx="1272.4" cy="800" r="114" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Pulse</span></span></a>
         </nav>
+        <button type="button" class="tb-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="th-half" d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/><circle class="th-full" cx="10" cy="10" r="4" fill="currentColor"/></svg></button>
         <button type="button" class="lang-toggle" data-lang-toggle lang="zh-CN" aria-label="切换到中文" title="中文（简体）">中文</button>
         <span class="status-pill" id="connection" role="status"><span class="dot" aria-hidden="true"></span><span class="connection-text"></span></span>
       </div>
@@ -603,6 +621,7 @@ body.is-previewing { overflow: hidden; }
                 <div class="meter-row"><div class="meter" id="b-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="meter-label" id="b-meter-label" aria-live="polite"></span></div>
                 <label class="field"><span>Confirm password</span>
                   <span class="input-wrap"><input type="password" id="b-confirm" autocomplete="new-password" spellcheck="false"></span></label>
+                <div class="suggest"><button type="button" class="btn btn-quiet btn-sm" id="b-suggest">Suggest a strong password</button><p class="msg" id="b-suggest-note" role="status" hidden></p></div>
                 <p class="msg" id="b-pw-hint" role="status" hidden></p>
                 <label class="check"><input type="checkbox" id="b-understand"><span>I understand that if I forget this password, the backup can't be opened and the coins are lost.</span></label>
               </div>
@@ -630,7 +649,10 @@ body.is-previewing { overflow: hidden; }
                     <button type="button" class="btn btn-primary" id="b-download"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>Download backup file</button>
                     <button type="button" class="btn btn-secondary" id="b-print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5V3h9v4.5M5.5 14.5h-2v-6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v6h-2"/><path d="M5.5 11.5h9V17h-9z"/></svg>Print paper backup</button>
                   </div>
+                  <label class="field name-field"><span>Name it, if you have several <span class="muted-sm">(optional)</span></span><span class="input-wrap"><input type="text" id="b-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Desktop miner"></span></label>
+                  <p class="test-note">Goes in the file's name and on the paper, where anyone can read it. It isn't part of the backup itself.</p>
                   <p class="msg" id="b-saved-msg" role="status" hidden></p>
+                  <div class="actions"><button type="button" class="btn btn-quiet btn-sm" id="b-remind">Remind me to test it in 6 months</button></div>
                   <ul class="tips">
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Keep at least two copies in different places.</li>
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Store the password separately, for example in a password manager.</li>
@@ -682,6 +704,7 @@ body.is-previewing { overflow: hidden; }
                 <div class="meter-row"><div class="meter" id="n-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="meter-label" id="n-meter-label" aria-live="polite"></span></div>
                 <label class="field"><span>Confirm password</span>
                   <span class="input-wrap"><input type="password" id="n-confirm" autocomplete="new-password" spellcheck="false"></span></label>
+                <div class="suggest"><button type="button" class="btn btn-quiet btn-sm" id="n-suggest">Suggest a strong password</button><p class="msg" id="n-suggest-note" role="status" hidden></p></div>
                 <p class="msg" id="n-pw-hint" role="status" hidden></p>
                 <label class="check"><input type="checkbox" id="n-understand"><span id="n-understand-text">I understand that if I forget this password, the backup can't be opened and anything sent to this wallet is lost.</span></label>
               </div>
@@ -793,9 +816,15 @@ body.is-previewing { overflow: hidden; }
               <div class="step-content">
                 <label class="field"><span>Password</span>
                   <span class="input-wrap"><input type="password" id="r-password" autocomplete="current-password" spellcheck="false"><button type="button" class="reveal" data-reveal="r-password" aria-label="Show password">Show</button></span></label>
-                <div class="actions"><button type="button" class="btn btn-primary btn-block" id="r-unlock">Unlock backup</button></div>
+                <div class="actions"><button type="button" class="btn btn-primary btn-block" id="r-unlock">Unlock backup</button><button type="button" class="btn btn-secondary btn-block" id="r-test">Only test it</button></div>
+                <p class="test-note">Not restoring today? <strong>Only test it</strong> checks that the backup opens with your password, then wipes the key. Nothing is shown or saved.</p>
                 <div class="progress" id="r-progress" hidden><i></i></div>
                 <p class="msg" id="r-unlock-msg" role="status" hidden></p>
+                <div class="tested" id="r-tested" role="status" hidden>
+                  <h3>This backup works</h3>
+                  <p>Your password opens it, and the key inside belongs to the address above. The key was wiped from this page straight away.</p>
+                  <div class="actions"><button type="button" class="btn btn-secondary btn-sm" id="r-remind">Remind me to test it again</button><button type="button" class="btn btn-quiet btn-sm" id="r-test-another">Test another backup</button></div>
+                </div>
               </div>
             </div>
           </li>
@@ -893,7 +922,7 @@ body.is-previewing { overflow: hidden; }
     </details>
 
     <footer class="site-foot">
-      <span>BRC Vault <span id="app-version">1.2.0</span>, build a1256944</span>
+      <span>BRC Vault <span id="app-version">1.3.0-test.1</span>, build 05c80383</span>
       <span>Free and open source under the MIT License</span>
       <div class="works">
         <p><b>BRC Works:</b> <span aria-current="page">Vault keeps it</span> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Post seals it</a> · <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer">Pulse checks it</a></p>
@@ -7172,6 +7201,13 @@ zoo`.split("\n");
       [type, BACKUP_VERSION, address, kdf.name, kdf.logN, kdf.r, kdf.p, kdf.dkLen, saltHex, ivHex].join("|")
     );
   }
+  function suggestPassword() {
+    const pick = new Uint16Array(6);
+    globalThis.crypto.getRandomValues(pick);
+    const out = [...pick].map((x) => wordlist[x % 2048]).join("-");
+    pick.fill(0);
+    return out;
+  }
   function passwordProblems(password, confirm) {
     const problems = [];
     if (password.length < MIN_PASSWORD_LENGTH) problems.push(`Use at least ${MIN_PASSWORD_LENGTH} characters.`);
@@ -8393,97 +8429,54 @@ zoo`.split("\n");
       "Choose your wallet file": "\u9009\u62E9\u4F60\u7684\u94B1\u5305\u6587\u4EF6",
       "Paste the wallet file's contents, a private key, or 24 recovery words": "\u7C98\u8D34\u94B1\u5305\u6587\u4EF6\u5185\u5BB9\u3001\u79C1\u94A5\u6216 24 \u4E2A\u52A9\u8BB0\u8BCD",
       "Paste wallet file contents, a private key, or recovery words": "\u7C98\u8D34\u94B1\u5305\u6587\u4EF6\u5185\u5BB9\u3001\u79C1\u94A5\u6216\u52A9\u8BB0\u8BCD",
-      "Type or paste a paper backup code": "\u8F93\u5165\u6216\u7C98\u8D34\u7EB8\u8D28\u5907\u4EFD\u7801"
+      "Type or paste a paper backup code": "\u8F93\u5165\u6216\u7C98\u8D34\u7EB8\u8D28\u5907\u4EFD\u7801",
+      "Suggest a strong password": "\u5E2E\u6211\u751F\u6210\u4E00\u4E2A\u5F3A\u5BC6\u7801",
+      "Suggest another": "\u6362\u4E00\u4E2A",
+      "Write it down or save it in your password manager now, before you go on. It's a password, not recovery words: it opens nothing without this backup.": "\u8BF7\u5148\u628A\u5B83\u5199\u4E0B\u6765\u6216\u5B58\u8FDB\u5BC6\u7801\u7BA1\u7406\u5668\uFF0C\u518D\u7EE7\u7EED\u3002\u5B83\u662F\u5BC6\u7801\uFF0C\u4E0D\u662F\u52A9\u8BB0\u8BCD\uFF1A\u6CA1\u6709\u8FD9\u4EFD\u5907\u4EFD\uFF0C\u5B83\u4EC0\u4E48\u4E5F\u6253\u4E0D\u5F00\u3002",
+      "Only test it": "\u53EA\u6D4B\u8BD5\u4E00\u4E0B",
+      "Testing\u2026": "\u6B63\u5728\u6D4B\u8BD5\u2026",
+      "Not restoring today? {0} checks that the backup opens with your password, then wipes the key. Nothing is shown or saved.": "\u4ECA\u5929\u4E0D\u9700\u8981\u6062\u590D\uFF1F{0}\u4F1A\u68C0\u67E5\u5907\u4EFD\u80FD\u5426\u7528\u4F60\u7684\u5BC6\u7801\u6253\u5F00\uFF0C\u7136\u540E\u6E05\u9664\u5BC6\u94A5\u3002\u4E0D\u4F1A\u663E\u793A\u6216\u4FDD\u5B58\u4EFB\u4F55\u5185\u5BB9\u3002",
+      "This backup works": "\u8FD9\u4EFD\u5907\u4EFD\u6709\u6548",
+      "Your password opens it, and the key inside belongs to the address above. The key was wiped from this page straight away.": "\u4F60\u7684\u5BC6\u7801\u53EF\u4EE5\u6253\u5F00\u5B83\uFF0C\u91CC\u9762\u7684\u5BC6\u94A5\u4E5F\u786E\u5B9E\u5C5E\u4E8E\u4E0A\u9762\u7684\u5730\u5740\u3002\u5BC6\u94A5\u5DF2\u7ACB\u5373\u4ECE\u9875\u9762\u6E05\u9664\u3002",
+      "Remind me to test it again": "\u63D0\u9192\u6211\u518D\u6B21\u6D4B\u8BD5",
+      "Test another backup": "\u6D4B\u8BD5\u53E6\u4E00\u4EFD\u5907\u4EFD",
+      "Remind me to test it in 6 months": "6 \u4E2A\u6708\u540E\u63D0\u9192\u6211\u6D4B\u8BD5",
+      "Name it, if you have several {0}": "\u5982\u679C\u6709\u597D\u51E0\u4EFD\uFF0C\u53EF\u4EE5\u8D77\u4E2A\u540D\u5B57{0}",
+      "(optional)": "\uFF08\u53EF\u9009\uFF09",
+      "Desktop miner": "\u53F0\u5F0F\u77FF\u673A",
+      "Goes in the file's name and on the paper, where anyone can read it. It isn't part of the backup itself.": "\u540D\u5B57\u4F1A\u51FA\u73B0\u5728\u6587\u4EF6\u540D\u548C\u7EB8\u4E0A\uFF0C\u4EFB\u4F55\u4EBA\u90FD\u80FD\u770B\u5230\u3002\u5B83\u4E0D\u662F\u5907\u4EFD\u5185\u5BB9\u7684\u4E00\u90E8\u5206\u3002",
+      "Test my BRC Vault backup": "\u6D4B\u8BD5\u6211\u7684 BRC Vault \u5907\u4EFD",
+      "Open BRC Vault, load the backup in Restore, and press Only test it.": "\u6253\u5F00 BRC Vault\uFF0C\u5728\u201C\u6062\u590D\u201D\u4E2D\u8F7D\u5165\u5907\u4EFD\uFF0C\u7136\u540E\u70B9\u201C\u53EA\u6D4B\u8BD5\u4E00\u4E0B\u201D\u3002",
+      "Open the file to add it to your calendar": "\u6253\u5F00\u8FD9\u4E2A\u6587\u4EF6\uFF0C\u628A\u63D0\u9192\u52A0\u5165\u65E5\u5386",
+      "The key inside doesn't match the address on this backup. Don't rely on it: make a new backup.": "\u91CC\u9762\u7684\u5BC6\u94A5\u4E0E\u5907\u4EFD\u4E0A\u7684\u5730\u5740\u4E0D\u7B26\u3002\u4E0D\u8981\u4F9D\u8D56\u5B83\uFF1A\u8BF7\u91CD\u65B0\u5907\u4EFD\u3002",
+      Theme: "\u4E3B\u9898",
+      "Theme: same as your device": "\u4E3B\u9898\uFF1A\u8DDF\u968F\u8BBE\u5907",
+      "Theme: light": "\u4E3B\u9898\uFF1A\u6D45\u8272",
+      "Theme: dark": "\u4E3B\u9898\uFF1A\u6DF1\u8272"
     },
     p: [
-      [
-        "%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5",
-        "%4 \u8BF7\u4FDD\u5BC6 \u5DF2\u7528\u5BC6\u7801\u52A0\u5BC6\u7684\u5907\u4EFD\u4EE3\u7801 \u6CA1\u6709\u4F60\u7684\u5BC6\u7801\u5C31\u65E0\u6CD5\u4F7F\u7528\u3002\u7528 BRC Vault \u626B\u63CF\uFF0C\u6216\u9010\u884C\u8F93\u5165\uFF0C\u6BCF\u884C\u5E26\u4E0A\u62EC\u53F7\u91CC\u7684\u6821\u9A8C\u7801\u3002\u624B\u673A\u76F8\u673A\u5E94\u7528\u8BFB\u4E0D\u4E86\u5B83\uFF0C\u8FD9\u662F\u6709\u610F\u8BBE\u8BA1\u7684\u3002%5"
-      ],
-      [
-        "The print window didn't open. Press %1 to print this sheet. If that doesn't work either, open brc-vault.html directly in your browser, not in an app's preview.",
-        "\u6253\u5370\u7A97\u53E3\u6CA1\u6709\u6253\u5F00\u3002\u6309 %1 \u6253\u5370\u8FD9\u4E00\u9875\u3002\u5982\u679C\u8FD8\u662F\u4E0D\u884C\uFF0C\u8BF7\u76F4\u63A5\u5728\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00 brc-vault.html\uFF0C\u800C\u4E0D\u662F\u5728\u67D0\u4E2A\u5E94\u7528\u7684\u9884\u89C8\u91CC\u6253\u5F00\u3002"
-      ],
-      [
-        "%6 About the password It is not on this page and cannot be recovered. If it is forgotten, these coins are gone. Store it separately from this sheet.",
-        "%6 \u5173\u4E8E\u5BC6\u7801 \u5BC6\u7801\u4E0D\u5728\u8FD9\u5F20\u7EB8\u4E0A\uFF0C\u4E5F\u65E0\u6CD5\u627E\u56DE\u3002\u4E00\u65E6\u5FD8\u8BB0\uFF0C\u8FD9\u4E9B\u5E01\u5C31\u6CA1\u4E86\u3002\u8BF7\u628A\u5BC6\u7801\u548C\u8FD9\u5F20\u7EB8\u5206\u5F00\u4FDD\u5B58\u3002"
-      ],
-      [
-        "%4 Never share Private key This is the wallet itself. Type every line with its check in brackets; the last line checks the key against the address. %5",
-        "%4 \u5207\u52FF\u5206\u4EAB \u79C1\u94A5 \u8FD9\u5C31\u662F\u94B1\u5305\u672C\u8EAB\u3002\u9010\u884C\u8F93\u5165\uFF0C\u6BCF\u884C\u5E26\u4E0A\u62EC\u53F7\u91CC\u7684\u6821\u9A8C\u7801\uFF1B\u6700\u540E\u4E00\u884C\u4F1A\u6838\u5BF9\u79C1\u94A5\u4E0E\u5730\u5740\u662F\u5426\u5339\u914D\u3002%5"
-      ],
-      [
-        "Never share 24 recovery words The same wallet as standard recovery words. They restore in BRC Vault and in the BRC Wallet Android app. %6",
-        "\u5207\u52FF\u5206\u4EAB 24 \u4E2A\u52A9\u8BB0\u8BCD \u4E0E\u6807\u51C6\u52A9\u8BB0\u8BCD\u662F\u540C\u4E00\u4E2A\u94B1\u5305\u3002\u53EF\u4EE5\u5728 BRC Vault \u548C BRC Wallet Android \u5E94\u7528\u4E2D\u6062\u590D\u3002%6"
-      ],
-      [
-        "%2 Safe to share Wallet address Use it to receive coins or look up the balance. This is not a key and can't restore the wallet. %3",
-        "%2 \u53EF\u4EE5\u5206\u4EAB \u94B1\u5305\u5730\u5740 \u7528\u4E8E\u6536\u6B3E\u6216\u67E5\u8BE2\u4F59\u989D\u3002\u8FD9\u4E0D\u662F\u79C1\u94A5\uFF0C\u65E0\u6CD5\u6062\u590D\u94B1\u5305\u3002%3"
-      ],
-      [
-        "Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.",
-        "\u4EE3\u7801\u7B2C %1 \u884C\u6709\u8F93\u5165\u9519\u8BEF\uFF1A\u4E0E\u5B83\u7684\u6821\u9A8C [%2] \u4E0D\u7B26\u3002\u8BF7\u628A\u8FD9\u4E00\u884C\u548C\u7EB8\u4E0A\u7684\u5185\u5BB9\u5BF9\u7167\uFF0C\u7559\u610F 0/D \u548C 8/B\u3002"
-      ],
-      [
-        "%2 Safe to share Wallet address Use it to receive coins. This is not a key and can't restore the wallet. %3",
-        "%2 \u53EF\u4EE5\u5206\u4EAB \u94B1\u5305\u5730\u5740 \u7528\u4E8E\u6536\u6B3E\u3002\u8FD9\u4E0D\u662F\u79C1\u94A5\uFF0C\u65E0\u6CD5\u6062\u590D\u94B1\u5305\u3002%3"
-      ],
-      [
-        "This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.",
-        "\u8FD9\u4E2A BRC Wallet \u6587\u4EF6\u7684\u7248\u672C\uFF08%1\uFF09BRC Vault \u65E0\u6CD5\u8BC6\u522B\uFF1B\u5B83\u53EA\u80FD\u8BFB\u53D6\u7248\u672C 2\u3002"
-      ],
-      [
-        "Word %1 isn't on the recovery word list. Check its spelling against the paper.",
-        "\u7B2C %1 \u4E2A\u8BCD\u4E0D\u5728\u52A9\u8BB0\u8BCD\u5217\u8868\u4E2D\u3002\u8BF7\u5BF9\u7167\u7EB8\u4E0A\u7684\u5185\u5BB9\u68C0\u67E5\u62FC\u5199\u3002"
-      ],
-      [
-        "with r = %N1 p = %N2 are accepted, so a crafted backup can't freeze the page.",
-        "\u4E14 r = %N1 p = %N2 \u7684\u53C2\u6570\uFF0C\u56E0\u6B64\u6076\u610F\u6784\u9020\u7684\u5907\u4EFD\u65E0\u6CD5\u8BA9\u9875\u9762\u5361\u6B7B\u3002"
-      ],
-      [
-        "At least %1 characters. A short sentence you'll remember works well.",
-        "\u81F3\u5C11 %1 \u4E2A\u5B57\u7B26\u3002\u7528\u4E00\u53E5\u4F60\u8BB0\u5F97\u4F4F\u7684\u77ED\u53E5\u5C31\u5F88\u597D\u3002"
-      ],
-      [
-        "This backup is version %1; this copy of BRC Vault reads version %2.",
-        "\u8FD9\u4E2A\u5907\u4EFD\u662F\u7248\u672C %1\uFF1B\u5F53\u524D\u8FD9\u4EFD BRC Vault \u8BFB\u53D6\u7684\u662F\u7248\u672C %2\u3002"
-      ],
-      [
-        "That is %1 words. BrowserCoin recovery words are a list of 24.",
-        "\u8FD9\u662F %1 \u4E2A\u8BCD\u3002BrowserCoin \u52A9\u8BB0\u8BCD\u4E00\u5171\u662F 24 \u4E2A\u3002"
-      ],
-      [
-        "The %1 in this backup is damaged (expected %2 hex characters).",
-        "\u6B64\u5907\u4EFD\u4E2D\u7684%1\u5DF2\u635F\u574F\uFF08\u5E94\u4E3A %2 \u4E2A\u5341\u516D\u8FDB\u5236\u5B57\u7B26\uFF09\u3002"
-      ],
-      [
-        "Your password is stretched with scrypt (N = %N1",
-        "\u4F60\u7684\u5BC6\u7801\u4F1A\u7528 scrypt \u8FDB\u884C\u52A0\u5F3A\uFF08N = %N1"
-      ],
-      [
-        "Expected %1 bytes (%2 hex characters), got %3.",
-        "\u5E94\u4E3A %1 \u5B57\u8282\uFF08%2 \u4E2A\u5341\u516D\u8FDB\u5236\u5B57\u7B26\uFF09\uFF0C\u5B9E\u9645\u4E3A %3\u3002"
-      ],
-      [
-        "The %1 in this backup code are damaged.",
-        "\u6B64\u5907\u4EFD\u7801\u4E2D\u7684%1\u5DF2\u635F\u574F\u3002"
-      ],
-      [
-        `The receipt's "%1:" line is missing.`,
-        '\u56DE\u6267\u4E2D\u7F3A\u5C11 "%1:" \u8FD9\u4E00\u884C\u3002'
-      ],
-      [
-        "Use at least %1 characters.",
-        "\u8BF7\u81F3\u5C11\u4F7F\u7528 %1 \u4E2A\u5B57\u7B26\u3002"
-      ],
-      [
-        "Made %1Stored at%2",
-        "\u5236\u4F5C\u4E8E %1\u5B58\u653E\u4E8E%2"
-      ],
-      [
-        "copy printed %1",
-        "\u5DF2\u6253\u5370\u526F\u672C %1"
-      ]
+      ["%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5", "%4 \u8BF7\u4FDD\u5BC6 \u5DF2\u7528\u5BC6\u7801\u52A0\u5BC6\u7684\u5907\u4EFD\u4EE3\u7801 \u6CA1\u6709\u4F60\u7684\u5BC6\u7801\u5C31\u65E0\u6CD5\u4F7F\u7528\u3002\u7528 BRC Vault \u626B\u63CF\uFF0C\u6216\u9010\u884C\u8F93\u5165\uFF0C\u6BCF\u884C\u5E26\u4E0A\u62EC\u53F7\u91CC\u7684\u6821\u9A8C\u7801\u3002\u624B\u673A\u76F8\u673A\u5E94\u7528\u8BFB\u4E0D\u4E86\u5B83\uFF0C\u8FD9\u662F\u6709\u610F\u8BBE\u8BA1\u7684\u3002%5"],
+      ["The print window didn't open. Press %1 to print this sheet. If that doesn't work either, open brc-vault.html directly in your browser, not in an app's preview.", "\u6253\u5370\u7A97\u53E3\u6CA1\u6709\u6253\u5F00\u3002\u6309 %1 \u6253\u5370\u8FD9\u4E00\u9875\u3002\u5982\u679C\u8FD8\u662F\u4E0D\u884C\uFF0C\u8BF7\u76F4\u63A5\u5728\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00 brc-vault.html\uFF0C\u800C\u4E0D\u662F\u5728\u67D0\u4E2A\u5E94\u7528\u7684\u9884\u89C8\u91CC\u6253\u5F00\u3002"],
+      ["%6 About the password It is not on this page and cannot be recovered. If it is forgotten, these coins are gone. Store it separately from this sheet.", "%6 \u5173\u4E8E\u5BC6\u7801 \u5BC6\u7801\u4E0D\u5728\u8FD9\u5F20\u7EB8\u4E0A\uFF0C\u4E5F\u65E0\u6CD5\u627E\u56DE\u3002\u4E00\u65E6\u5FD8\u8BB0\uFF0C\u8FD9\u4E9B\u5E01\u5C31\u6CA1\u4E86\u3002\u8BF7\u628A\u5BC6\u7801\u548C\u8FD9\u5F20\u7EB8\u5206\u5F00\u4FDD\u5B58\u3002"],
+      ["%4 Never share Private key This is the wallet itself. Type every line with its check in brackets; the last line checks the key against the address. %5", "%4 \u5207\u52FF\u5206\u4EAB \u79C1\u94A5 \u8FD9\u5C31\u662F\u94B1\u5305\u672C\u8EAB\u3002\u9010\u884C\u8F93\u5165\uFF0C\u6BCF\u884C\u5E26\u4E0A\u62EC\u53F7\u91CC\u7684\u6821\u9A8C\u7801\uFF1B\u6700\u540E\u4E00\u884C\u4F1A\u6838\u5BF9\u79C1\u94A5\u4E0E\u5730\u5740\u662F\u5426\u5339\u914D\u3002%5"],
+      ["Never share 24 recovery words The same wallet as standard recovery words. They restore in BRC Vault and in the BRC Wallet Android app. %6", "\u5207\u52FF\u5206\u4EAB 24 \u4E2A\u52A9\u8BB0\u8BCD \u4E0E\u6807\u51C6\u52A9\u8BB0\u8BCD\u662F\u540C\u4E00\u4E2A\u94B1\u5305\u3002\u53EF\u4EE5\u5728 BRC Vault \u548C BRC Wallet Android \u5E94\u7528\u4E2D\u6062\u590D\u3002%6"],
+      ["%2 Safe to share Wallet address Use it to receive coins or look up the balance. This is not a key and can't restore the wallet. %3", "%2 \u53EF\u4EE5\u5206\u4EAB \u94B1\u5305\u5730\u5740 \u7528\u4E8E\u6536\u6B3E\u6216\u67E5\u8BE2\u4F59\u989D\u3002\u8FD9\u4E0D\u662F\u79C1\u94A5\uFF0C\u65E0\u6CD5\u6062\u590D\u94B1\u5305\u3002%3"],
+      ["Line %1 of the code has a typo: it doesn't match its check [%2]. Compare that line with the paper, watching for 0/D and 8/B.", "\u4EE3\u7801\u7B2C %1 \u884C\u6709\u8F93\u5165\u9519\u8BEF\uFF1A\u4E0E\u5B83\u7684\u6821\u9A8C [%2] \u4E0D\u7B26\u3002\u8BF7\u628A\u8FD9\u4E00\u884C\u548C\u7EB8\u4E0A\u7684\u5185\u5BB9\u5BF9\u7167\uFF0C\u7559\u610F 0/D \u548C 8/B\u3002"],
+      ["%2 Safe to share Wallet address Use it to receive coins. This is not a key and can't restore the wallet. %3", "%2 \u53EF\u4EE5\u5206\u4EAB \u94B1\u5305\u5730\u5740 \u7528\u4E8E\u6536\u6B3E\u3002\u8FD9\u4E0D\u662F\u79C1\u94A5\uFF0C\u65E0\u6CD5\u6062\u590D\u94B1\u5305\u3002%3"],
+      ["This BRC Wallet file has a version (%1) BRC Vault doesn't know; it reads version 2.", "\u8FD9\u4E2A BRC Wallet \u6587\u4EF6\u7684\u7248\u672C\uFF08%1\uFF09BRC Vault \u65E0\u6CD5\u8BC6\u522B\uFF1B\u5B83\u53EA\u80FD\u8BFB\u53D6\u7248\u672C 2\u3002"],
+      ["Word %1 isn't on the recovery word list. Check its spelling against the paper.", "\u7B2C %1 \u4E2A\u8BCD\u4E0D\u5728\u52A9\u8BB0\u8BCD\u5217\u8868\u4E2D\u3002\u8BF7\u5BF9\u7167\u7EB8\u4E0A\u7684\u5185\u5BB9\u68C0\u67E5\u62FC\u5199\u3002"],
+      ["with r = %N1 p = %N2 are accepted, so a crafted backup can't freeze the page.", "\u4E14 r = %N1 p = %N2 \u7684\u53C2\u6570\uFF0C\u56E0\u6B64\u6076\u610F\u6784\u9020\u7684\u5907\u4EFD\u65E0\u6CD5\u8BA9\u9875\u9762\u5361\u6B7B\u3002"],
+      ["At least %1 characters. A short sentence you'll remember works well.", "\u81F3\u5C11 %1 \u4E2A\u5B57\u7B26\u3002\u7528\u4E00\u53E5\u4F60\u8BB0\u5F97\u4F4F\u7684\u77ED\u53E5\u5C31\u5F88\u597D\u3002"],
+      ["This backup is version %1; this copy of BRC Vault reads version %2.", "\u8FD9\u4E2A\u5907\u4EFD\u662F\u7248\u672C %1\uFF1B\u5F53\u524D\u8FD9\u4EFD BRC Vault \u8BFB\u53D6\u7684\u662F\u7248\u672C %2\u3002"],
+      ["That is %1 words. BrowserCoin recovery words are a list of 24.", "\u8FD9\u662F %1 \u4E2A\u8BCD\u3002BrowserCoin \u52A9\u8BB0\u8BCD\u4E00\u5171\u662F 24 \u4E2A\u3002"],
+      ["The %1 in this backup is damaged (expected %2 hex characters).", "\u6B64\u5907\u4EFD\u4E2D\u7684%1\u5DF2\u635F\u574F\uFF08\u5E94\u4E3A %2 \u4E2A\u5341\u516D\u8FDB\u5236\u5B57\u7B26\uFF09\u3002"],
+      ["Your password is stretched with scrypt (N = %N1", "\u4F60\u7684\u5BC6\u7801\u4F1A\u7528 scrypt \u8FDB\u884C\u52A0\u5F3A\uFF08N = %N1"],
+      ["Expected %1 bytes (%2 hex characters), got %3.", "\u5E94\u4E3A %1 \u5B57\u8282\uFF08%2 \u4E2A\u5341\u516D\u8FDB\u5236\u5B57\u7B26\uFF09\uFF0C\u5B9E\u9645\u4E3A %3\u3002"],
+      ["The %1 in this backup code are damaged.", "\u6B64\u5907\u4EFD\u7801\u4E2D\u7684%1\u5DF2\u635F\u574F\u3002"],
+      [`The receipt's "%1:" line is missing.`, '\u56DE\u6267\u4E2D\u7F3A\u5C11 "%1:" \u8FD9\u4E00\u884C\u3002'],
+      ["Use at least %1 characters.", "\u8BF7\u81F3\u5C11\u4F7F\u7528 %1 \u4E2A\u5B57\u7B26\u3002"],
+      ["Made %1Stored at%2", "\u5236\u4F5C\u4E8E %1\u5B58\u653E\u4E8E%2"],
+      ["copy printed %1", "\u5DF2\u6253\u5370\u526F\u672C %1"]
     ]
   };
 
@@ -8512,8 +8505,8 @@ zoo`.split("\n");
     span.translate = false;
     el.replaceChildren(span);
   }
-  function download(filename, text) {
-    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  function download(filename, text, type = "application/json") {
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
@@ -9150,6 +9143,7 @@ zoo`.split("\n");
     if (e.key === "Enter" && !$("#b-make").disabled) $("#b-make").click();
   });
   $("#b-make").addEventListener("click", async () => {
+    hideSuggested("b");
     primeAudio();
     const btn = $("#b-make");
     const msg = $("#b-make-msg");
@@ -9200,7 +9194,7 @@ zoo`.split("\n");
   });
   $("#b-download").addEventListener("click", () => {
     const r = backup.result;
-    download(`${r.type === MAILBOX_TYPE ? "brc-mailbox-key" : "brc-vault-backup"}-${r.address.slice(0, 8)}.json`, JSON.stringify(r, null, 2));
+    download(`${r.type === MAILBOX_TYPE ? "brc-mailbox-key" : "brc-vault-backup"}-${r.address.slice(0, 8)}${fileTail()}.json`, JSON.stringify(r, null, 2));
     setMessage($("#b-saved-msg"), "Backup file downloaded. Keep a second copy somewhere else.", "good");
   });
   $("#b-print").addEventListener("click", () => openPaperPreview(encryptedSheet(backup.result), "encrypted"));
@@ -9219,6 +9213,7 @@ zoo`.split("\n");
   var restore = { pending: null, wallet: null, busy: false, unverified: false, toBackup: false };
   function resetRestore() {
     gen.restore++;
+    show($("#r-tested"), false);
     closeRestoreWords();
     restore.unverified = false;
     restore.toBackup = false;
@@ -9281,16 +9276,18 @@ zoo`.split("\n");
     if (!restore.pending || restore.pending.format || !restore.wallet || restore.wallet.address !== restore.pending.address) return;
     openPaperPreview(encryptedSheet({ ...restore.pending, created: `copy printed ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}` }), "encrypted");
   });
-  $("#r-unlock").addEventListener("click", async () => {
+  async function unlockRestore(testOnly) {
     primeAudio();
-    const btn = $("#r-unlock");
+    const btn = testOnly ? $("#r-test") : $("#r-unlock");
+    show($("#r-tested"), false);
     const msg = $("#r-unlock-msg");
     if (!restore.pending || restore.busy) return;
     const myGen = gen.restore;
     const pending = restore.pending;
     restore.busy = true;
-    btn.disabled = true;
-    setBusy(btn, "Unlocking\u2026");
+    $("#r-unlock").disabled = true;
+    $("#r-test").disabled = true;
+    setBusy(btn, testOnly ? "Testing\u2026" : "Unlocking\u2026");
     setMessage(msg, "");
     await startBusy($("#r-progress"));
     try {
@@ -9300,16 +9297,30 @@ zoo`.split("\n");
         return;
       }
       $("#r-password").value = "";
+      if (testOnly) {
+        const good = !pending.address || wallet.address === pending.address;
+        wipeWallet(wallet);
+        if (!good) throw new Error("The key inside doesn't match the address on this backup. Don't rely on it: make a new backup.");
+        show($("#r-tested"), true);
+        $("#r-remind").focus();
+        return;
+      }
       setStep("#r-step2", "done");
       finishRestore(wallet, false);
     } catch (e) {
       if (myGen === gen.restore) setMessage(msg, e.message, "bad");
     } finally {
       restore.busy = false;
-      btn.disabled = false;
+      $("#r-unlock").disabled = false;
+      $("#r-test").disabled = false;
       setBusy(btn, null);
       show($("#r-progress"), false);
     }
+  }
+  $("#r-unlock").addEventListener("click", () => unlockRestore(false));
+  $("#r-test").addEventListener("click", () => unlockRestore(true));
+  $("#r-test-another").addEventListener("click", () => {
+    restartRestore();
   });
   $("#r-password").addEventListener("keydown", (e) => {
     if (e.key === "Enter") $("#r-unlock").click();
@@ -9378,8 +9389,17 @@ zoo`.split("\n");
   });
   var twoLines = (hex) => `${escapeHtml(chunkForPaper(hex.slice(0, 32), 8))}<br>${escapeHtml(chunkForPaper(hex.slice(32), 8))}`;
   var LOGO = () => `${$(".brand .mark").outerHTML}<span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Vault</span></span>`;
+  function backupName() {
+    if ($("#segmented").dataset.active !== "backup") return "";
+    return $("#b-name").value.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, "").replace(/\s+/g, " ").trim().slice(0, 24);
+  }
+  var fileTail = () => {
+    const n = backupName().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+    return n ? `-${n}` : "";
+  };
   function sheetHead(kind, sub) {
-    return `<header class="ps-head"><div class="ps-brand" aria-label="BRC Vault">${LOGO()}</div><div class="ps-kind"><strong>${escapeHtml(kind)}</strong>${escapeHtml(sub)}</div></header>`;
+    const name = kind === "Paper backup" ? backupName() : "";
+    return `<header class="ps-head"><div class="ps-brand" aria-label="BRC Vault">${LOGO()}</div><div class="ps-kind"><strong>${escapeHtml(kind)}</strong>${escapeHtml(sub)}${name ? `<span class="ps-name no-i18n" translate="no">${escapeHtml(name)}</span>` : ""}</div></header>`;
   }
   function sheetFoot(created, withPassword = true) {
     const pw = withPassword ? '<div>Password kept by<span class="ps-line"></span></div>' : "<div></div>";
@@ -9539,6 +9559,14 @@ zoo`.split("\n");
       items[0].focus();
     }
   });
+  function hideSuggested(k) {
+    for (const id of ["password", "confirm"]) $(`#${k}-${id}`).type = "password";
+    const eye = $(`[data-reveal="${k}-password ${k}-confirm"]`);
+    eye.textContent = "Show";
+    eye.setAttribute("aria-label", "Show password");
+    $(`#${k}-suggest`).textContent = "Suggest a strong password";
+    setMessage($(`#${k}-suggest-note`), "");
+  }
   function restartBackup() {
     gen.backup++;
     wipeWallet(backup.wallet);
@@ -9551,6 +9579,8 @@ zoo`.split("\n");
     });
     $("#b-understand").checked = false;
     $("#b-key-confirm").checked = false;
+    $("#b-name").value = "";
+    hideSuggested("b");
     show($("#b-loaded"), false);
     show($("#b-key-confirm-wrap"), false);
     resetBackupOutput();
@@ -9612,6 +9642,7 @@ zoo`.split("\n");
     $("#n-make").disabled = !ready || fresh.busy || Boolean(fresh.result);
   }
   function resetNewWallet() {
+    hideSuggested("n");
     fresh.gen++;
     fresh.result = null;
     fresh.saved = false;
@@ -9653,6 +9684,7 @@ zoo`.split("\n");
   });
   $("#n-make").addEventListener("click", async () => {
     if (fresh.busy || fresh.result) return;
+    hideSuggested("n");
     primeAudio();
     const btn = $("#n-make");
     const msg = $("#n-make-msg");
@@ -9806,6 +9838,82 @@ zoo`.split("\n");
   updateNewWalletState();
   updatePasswordState();
   setMessage($("#b-pw-hint"), "");
+  for (const k of ["b", "n"]) {
+    $(`#${k}-suggest`).addEventListener("click", () => {
+      if ($(`#${k}-password`).disabled) return;
+      const pw = suggestPassword();
+      for (const id of ["password", "confirm"]) {
+        const f = $(`#${k}-${id}`);
+        f.type = "text";
+        f.value = pw;
+        f.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      const eye = $(`[data-reveal="${k}-password ${k}-confirm"]`);
+      eye.textContent = "Hide";
+      eye.setAttribute("aria-label", "Hide password");
+      $(`#${k}-suggest`).textContent = "Suggest another";
+      setMessage($(`#${k}-suggest-note`), "Write it down or save it in your password manager now, before you go on. It's a password, not recovery words: it opens nothing without this backup.", "info");
+    });
+  }
+  function remindMe() {
+    const say = (t) => i18n.t(t).replace(/[\\,;]/g, "\\$&");
+    const fold = (l) => l.match(/[\x00-\x7f]{1,60}|.{1,20}/gu).join("\r\n ");
+    const d = /* @__PURE__ */ new Date();
+    d.setMonth(d.getMonth() + 6);
+    const day = (x) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, "0")}${String(x.getDate()).padStart(2, "0")}`;
+    const next = new Date(d);
+    next.setDate(next.getDate() + 1);
+    const stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[-:]|\.\d+/g, "");
+    download("test-my-backup.ics", [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//BRC Works//BRC Vault//EN",
+      "BEGIN:VEVENT",
+      `UID:${stamp}-${day(d)}@brc-vault`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${day(d)}`,
+      `DTEND;VALUE=DATE:${day(next)}`,
+      `SUMMARY:${say("Test my BRC Vault backup")}`,
+      `DESCRIPTION:${say("Open BRC Vault, load the backup in Restore, and press Only test it.")}`,
+      "BEGIN:VALARM",
+      "ACTION:DISPLAY",
+      "TRIGGER:PT9H",
+      `DESCRIPTION:${say("Test my BRC Vault backup")}`,
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+      ""
+    ].map((l) => l ? fold(l) : l).join("\r\n"), "text/calendar");
+    toast("Open the file to add it to your calendar");
+  }
+  $("#b-remind").addEventListener("click", remindMe);
+  $("#r-remind").addEventListener("click", remindMe);
+  var THEMES = ["auto", "light", "dark"];
+  var THEME_SAY = { auto: "Theme: same as your device", light: "Theme: light", dark: "Theme: dark" };
+  var theme = "auto";
+  try {
+    const t = localStorage.getItem("brcworks:theme");
+    if (THEMES.includes(t)) theme = t;
+  } catch {
+  }
+  var darkDevice = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme === "auto" ? darkDevice.matches ? "dark" : "light" : theme;
+    const b = $("#theme");
+    b.dataset.t = theme;
+    b.title = THEME_SAY[theme];
+    b.setAttribute("aria-label", THEME_SAY[theme]);
+  }
+  darkDevice.addEventListener("change", applyTheme);
+  $("#theme").addEventListener("click", () => {
+    theme = THEMES[(THEMES.indexOf(theme) + 1) % 3];
+    try {
+      theme === "auto" ? localStorage.removeItem("brcworks:theme") : localStorage.setItem("brcworks:theme", theme);
+    } catch {
+    }
+    applyTheme();
+  });
+  applyTheme();
   if (location.hash === "#new" || location.hash === "#new-mailbox") {
     if (location.hash === "#new-mailbox") $('input[name="n-purpose"][value="mailbox"]').checked = true;
     updateNewWalletState();

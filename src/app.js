@@ -33,8 +33,8 @@ function showName(el, name) {
   el.replaceChildren(span);
 }
 
-function download(filename, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+function download(filename, text, type = 'application/json') {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
@@ -685,6 +685,7 @@ $('#b-understand').addEventListener('change', updatePasswordState);
 $('#b-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('#b-make').disabled) $('#b-make').click(); });
 
 $('#b-make').addEventListener('click', async () => {
+  hideSuggested('b');
   primeAudio();
   const btn = $('#b-make');
   const msg = $('#b-make-msg');
@@ -734,7 +735,7 @@ $('#b-make').addEventListener('click', async () => {
 
 $('#b-download').addEventListener('click', () => {
   const r = backup.result;
-  download(`${r.type === core.MAILBOX_TYPE ? 'brc-mailbox-key' : 'brc-vault-backup'}-${r.address.slice(0, 8)}.json`, JSON.stringify(r, null, 2));
+  download(`${r.type === core.MAILBOX_TYPE ? 'brc-mailbox-key' : 'brc-vault-backup'}-${r.address.slice(0, 8)}${fileTail()}.json`, JSON.stringify(r, null, 2));
   setMessage($('#b-saved-msg'), 'Backup file downloaded. Keep a second copy somewhere else.', 'good');
 });
 
@@ -759,6 +760,7 @@ const restore = { pending: null, wallet: null, busy: false, unverified: false, t
 
 function resetRestore() {
   gen.restore++;
+  show($('#r-tested'), false);
   closeRestoreWords();
   restore.unverified = false;
   restore.toBackup = false;
@@ -831,33 +833,48 @@ $('#r-reprint').addEventListener('click', () => {
   openPaperPreview(encryptedSheet({ ...restore.pending, created: `copy printed ${new Date().toISOString().slice(0, 10)}` }), 'encrypted');
 });
 
-$('#r-unlock').addEventListener('click', async () => {
+/** Unlock the loaded backup. With `testOnly`, the key is wiped the moment it is proven to match. */
+async function unlockRestore(testOnly) {
   primeAudio();
-  const btn = $('#r-unlock');
+  const btn = testOnly ? $('#r-test') : $('#r-unlock');
+  show($('#r-tested'), false);
   const msg = $('#r-unlock-msg');
   if (!restore.pending || restore.busy) return;
   const myGen = gen.restore;
   const pending = restore.pending;
   restore.busy = true;
-  btn.disabled = true;
-  setBusy(btn, 'Unlocking…');
+  $('#r-unlock').disabled = true;
+  $('#r-test').disabled = true;
+  setBusy(btn, testOnly ? 'Testing…' : 'Unlocking…');
   setMessage(msg, '');
   await startBusy($('#r-progress'));
   try {
     const wallet = await core.unlockAny(pending, $('#r-password').value);
     if (myGen !== gen.restore) { core.wipeWallet(wallet); return; }
     $('#r-password').value = '';
+    if (testOnly) {
+      const good = !pending.address || wallet.address === pending.address;
+      core.wipeWallet(wallet);
+      if (!good) throw new Error("The key inside doesn't match the address on this backup. Don't rely on it: make a new backup.");
+      show($('#r-tested'), true);
+      $('#r-remind').focus();
+      return;
+    }
     setStep('#r-step2', 'done');
     finishRestore(wallet, false);
   } catch (e) {
     if (myGen === gen.restore) setMessage(msg, e.message, 'bad');
   } finally {
     restore.busy = false;
-    btn.disabled = false;
+    $('#r-unlock').disabled = false;
+    $('#r-test').disabled = false;
     setBusy(btn, null);
     show($('#r-progress'), false);
   }
-});
+}
+$('#r-unlock').addEventListener('click', () => unlockRestore(false));
+$('#r-test').addEventListener('click', () => unlockRestore(true));
+$('#r-test-another').addEventListener('click', () => { restartRestore(); });
 $('#r-password').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#r-unlock').click(); });
 
 function finishRestore(wallet, ambiguous, from = 'key') {
@@ -952,8 +969,16 @@ const twoLines = (hex) => `${escapeHtml(core.chunkForPaper(hex.slice(0, 32), 8))
 
 const LOGO = () => `${$('.brand .mark').outerHTML}<span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Vault</span></span>`;
 
+/** The optional name for a backup. It is only ever part of the file's name and the paper's heading. */
+function backupName() {
+  if ($('#segmented').dataset.active !== 'backup') return '';
+  return $('#b-name').value.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+}
+const fileTail = () => { const n = backupName().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, ''); return n ? `-${n}` : ''; };
+
 function sheetHead(kind, sub) {
-  return `<header class="ps-head"><div class="ps-brand" aria-label="BRC Vault">${LOGO()}</div><div class="ps-kind"><strong>${escapeHtml(kind)}</strong>${escapeHtml(sub)}</div></header>`;
+  const name = kind === 'Paper backup' ? backupName() : '';
+  return `<header class="ps-head"><div class="ps-brand" aria-label="BRC Vault">${LOGO()}</div><div class="ps-kind"><strong>${escapeHtml(kind)}</strong>${escapeHtml(sub)}${name ? `<span class="ps-name no-i18n" translate="no">${escapeHtml(name)}</span>` : ''}</div></header>`;
 }
 
 function sheetFoot(created, withPassword = true) {
@@ -1115,6 +1140,14 @@ document.addEventListener('keydown', (e) => {
 // Start a step over: load a different wallet or backup after finishing one.
 // ---------------------------------------------------------------------------
 
+/** Mask the password boxes again, and take the note about a suggested password away. */
+function hideSuggested(k) {
+  for (const id of ['password', 'confirm']) $(`#${k}-${id}`).type = 'password';
+  const eye = $(`[data-reveal="${k}-password ${k}-confirm"]`); eye.textContent = 'Show'; eye.setAttribute('aria-label', 'Show password');
+  $(`#${k}-suggest`).textContent = 'Suggest a strong password';
+  setMessage($(`#${k}-suggest-note`), '');
+}
+
 function restartBackup() {
   gen.backup++;
   core.wipeWallet(backup.wallet);
@@ -1125,6 +1158,8 @@ function restartBackup() {
   ['#b-password', '#b-confirm'].forEach((s) => { $(s).value = ''; });
   $('#b-understand').checked = false;
   $('#b-key-confirm').checked = false;
+  $('#b-name').value = '';
+  hideSuggested('b');
   show($('#b-loaded'), false);
   show($('#b-key-confirm-wrap'), false);
   resetBackupOutput();
@@ -1199,6 +1234,7 @@ function updateNewWalletState() {
 }
 
 function resetNewWallet() {
+  hideSuggested('n');
   fresh.gen++;
   fresh.result = null;
   fresh.saved = false;
@@ -1235,6 +1271,7 @@ $('#n-confirm').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$
 
 $('#n-make').addEventListener('click', async () => {
   if (fresh.busy || fresh.result) return;
+  hideSuggested('n');
   primeAudio();
   const btn = $('#n-make');
   const msg = $('#n-make-msg');
@@ -1382,6 +1419,51 @@ selectTab('backup');
 updateNewWalletState();
 updatePasswordState();
 setMessage($('#b-pw-hint'), '');
+// Suggested passwords: put in both boxes and shown, so it can be written down before anything is locked.
+for (const k of ['b', 'n']) {
+  $(`#${k}-suggest`).addEventListener('click', () => {
+    if ($(`#${k}-password`).disabled) return;
+    const pw = core.suggestPassword();
+    for (const id of ['password', 'confirm']) { const f = $(`#${k}-${id}`); f.type = 'text'; f.value = pw; f.dispatchEvent(new Event('input', { bubbles: true })); }
+    const eye = $(`[data-reveal="${k}-password ${k}-confirm"]`); eye.textContent = 'Hide'; eye.setAttribute('aria-label', 'Hide password');
+    $(`#${k}-suggest`).textContent = 'Suggest another';
+    setMessage($(`#${k}-suggest-note`), "Write it down or save it in your password manager now, before you go on. It's a password, not recovery words: it opens nothing without this backup.", 'info');
+  });
+}
+
+// A calendar reminder to test the backup. The file names no address and no wallet.
+function remindMe() {
+  // Calendar text: commas and semicolons are escaped, and long lines are folded (75 bytes at most).
+  const say = (t) => i18n.t(t).replace(/[\\,;]/g, '\\$&');
+  const fold = (l) => l.match(/[\x00-\x7f]{1,60}|.{1,20}/gu).join('\r\n ');
+  const d = new Date(); d.setMonth(d.getMonth() + 6);
+  const day = (x) => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}`;
+  const next = new Date(d); next.setDate(next.getDate() + 1);
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  download('test-my-backup.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BRC Works//BRC Vault//EN', 'BEGIN:VEVENT', `UID:${stamp}-${day(d)}@brc-vault`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(d)}`, `DTEND;VALUE=DATE:${day(next)}`,
+    `SUMMARY:${say('Test my BRC Vault backup')}`, `DESCRIPTION:${say('Open BRC Vault, load the backup in Restore, and press Only test it.')}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT9H', `DESCRIPTION:${say('Test my BRC Vault backup')}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map((l) => (l ? fold(l) : l)).join('\r\n'), 'text/calendar');
+  toast('Open the file to add it to your calendar');
+}
+$('#b-remind').addEventListener('click', remindMe);
+$('#r-remind').addEventListener('click', remindMe);
+
+// Light, dark, or the same as the device. The paper and the print are always black on white.
+const THEMES = ['auto', 'light', 'dark'], THEME_SAY = { auto: 'Theme: same as your device', light: 'Theme: light', dark: 'Theme: dark' };
+let theme = 'auto';
+try { const t = localStorage.getItem('brcworks:theme'); if (THEMES.includes(t)) theme = t; } catch { /* storage blocked */ }
+const darkDevice = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  document.documentElement.dataset.theme = theme === 'auto' ? (darkDevice.matches ? 'dark' : 'light') : theme;
+  const b = $('#theme'); b.dataset.t = theme; b.title = THEME_SAY[theme]; b.setAttribute('aria-label', THEME_SAY[theme]);
+}
+darkDevice.addEventListener('change', applyTheme);
+$('#theme').addEventListener('click', () => {
+  theme = THEMES[(THEMES.indexOf(theme) + 1) % 3];
+  try { theme === 'auto' ? localStorage.removeItem('brcworks:theme') : localStorage.setItem('brcworks:theme', theme); } catch { /* storage blocked */ }
+  applyTheme();
+});
+applyTheme();
+
 // Links: #new opens New wallet; #new-mailbox (from BRC Post) opens it set to a mailbox key.
 // Nothing is made until the person chooses a password and presses the button.
 if (location.hash === '#new' || location.hash === '#new-mailbox') {
