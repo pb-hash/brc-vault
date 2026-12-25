@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- No network access at all: this page cannot load or send anything. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0zlAgBQ+NyyvZQ4uI2SDp64EIVwoH+ZcRtd1KpSQ4Hg='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZ3ZVAjvxA+o3/Tm3lzlVFH190EDhW3dG+PEw3jLYxY='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="color-scheme" content="light">
@@ -743,7 +743,7 @@ body.is-previewing { overflow: hidden; }
                   </div>
                   <p class="msg" id="n-saved-msg" role="status" hidden></p>
                   <p class="new-note" id="n-note"></p>
-                  <div class="actions" id="n-next"><a class="btn btn-secondary" id="n-next-link" href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer"></a><a class="btn btn-secondary" id="n-next-mail" href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer" hidden>Open BRC Mail</a></div>
+                  <div class="actions" id="n-next"><a class="btn btn-secondary" id="n-next-link" href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer"></a><a class="btn btn-secondary" id="n-next-mail" href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer" title="Takes the mailbox along, locked with your password" hidden>Open it in BRC Mail</a></div>
                   <ul class="tips">
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Keep at least two copies in different places.</li>
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Store the password separately, for example in a password manager.</li>
@@ -930,7 +930,7 @@ body.is-previewing { overflow: hidden; }
     </details>
 
     <footer class="site-foot">
-      <span>BRC Vault <span id="app-version">1.3.0</span>, build d3394080</span>
+      <span>BRC Vault <span id="app-version">1.3.0</span>, build 859dd954</span>
       <span>Free and open source under the MIT License</span>
       <div class="works">
         <p><b>BRC Works:</b> <span aria-current="page">Vault keeps it</span> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Post seals it</a> · <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer">Pulse checks it</a> · <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer">Mail delivers it</a></p>
@@ -8467,7 +8467,9 @@ zoo`.split("\n");
       "Mailbox for BRC Post and BRC Mail": "BRC Post \u548C BRC Mail \u4FE1\u7BB1",
       "This file is your mailbox. To read letters, open {0}, tap {1}, choose {2} and pick this file; BRC Post can remember it, so next time you only type the password. {3} opens with the same file, for letters and chats that arrive by themselves. The address above is public: share it so people can write to you. {4}": "\u8FD9\u4E2A\u6587\u4EF6\u5C31\u662F\u4F60\u7684\u4FE1\u7BB1\u3002\u8981\u9605\u8BFB\u4FE1\u4EF6\uFF0C\u8BF7\u6253\u5F00{0}\uFF0C\u70B9\u6309{1}\uFF0C\u9009\u62E9{2}\uFF0C\u7136\u540E\u9009\u4E2D\u8FD9\u4E2A\u6587\u4EF6\uFF1BBRC Post \u53EF\u4EE5\u8BB0\u4F4F\u5B83\uFF0C\u4E0B\u6B21\u4F60\u53EA\u9700\u8F93\u5165\u5BC6\u7801\u3002{3} \u7528\u540C\u4E00\u4E2A\u6587\u4EF6\u6253\u5F00\uFF0C\u4FE1\u4EF6\u548C\u804A\u5929\u4F1A\u81EA\u52A8\u9001\u8FBE\u3002\u4E0A\u9762\u7684\u5730\u5740\u662F\u516C\u5F00\u7684\uFF1A\u628A\u5B83\u5206\u4EAB\u51FA\u53BB\uFF0C\u522B\u4EBA\u5C31\u80FD\u7ED9\u4F60\u5199\u4FE1\u3002{4}",
       "For letters, chats and signing. Not for coins. (Both can also make one for you.)": "\u7528\u4E8E\u4FE1\u4EF6\u3001\u804A\u5929\u548C\u7B7E\u540D\u3002\u4E0D\u5B58\u653E\u5E01\u3002\uFF08\u4E24\u8005\u4E5F\u90FD\u80FD\u5E2E\u4F60\u521B\u5EFA\u4FE1\u7BB1\u3002\uFF09",
-      "{0}For letters, chats and signing. Not for coins. (Both can also make one for you.)": "{0}\u7528\u4E8E\u4FE1\u4EF6\u3001\u804A\u5929\u548C\u7B7E\u540D\u3002\u4E0D\u5B58\u653E\u5E01\u3002\uFF08\u4E24\u8005\u4E5F\u90FD\u80FD\u5E2E\u4F60\u521B\u5EFA\u4FE1\u7BB1\u3002\uFF09"
+      "{0}For letters, chats and signing. Not for coins. (Both can also make one for you.)": "{0}\u7528\u4E8E\u4FE1\u4EF6\u3001\u804A\u5929\u548C\u7B7E\u540D\u3002\u4E0D\u5B58\u653E\u5E01\u3002\uFF08\u4E24\u8005\u4E5F\u90FD\u80FD\u5E2E\u4F60\u521B\u5EFA\u4FE1\u7BB1\u3002\uFF09",
+      "Open it in BRC Mail": "\u5728 BRC Mail \u4E2D\u6253\u5F00",
+      "Takes the mailbox along, locked with your password": "\u4F1A\u5E26\u4E0A\u4FE1\u7BB1\uFF0C\u5E76\u4ECD\u7528\u4F60\u7684\u5BC6\u7801\u9501\u7740"
     },
     p: [
       ["%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5", "%4 \u8BF7\u4FDD\u5BC6 \u5DF2\u7528\u5BC6\u7801\u52A0\u5BC6\u7684\u5907\u4EFD\u4EE3\u7801 \u6CA1\u6709\u4F60\u7684\u5BC6\u7801\u5C31\u65E0\u6CD5\u4F7F\u7528\u3002\u7528 BRC Vault \u626B\u63CF\uFF0C\u6216\u9010\u884C\u8F93\u5165\uFF0C\u6BCF\u884C\u5E26\u4E0A\u62EC\u53F7\u91CC\u7684\u6821\u9A8C\u7801\u3002\u624B\u673A\u76F8\u673A\u5E94\u7528\u8BFB\u4E0D\u4E86\u5B83\uFF0C\u8FD9\u662F\u6709\u610F\u8BBE\u8BA1\u7684\u3002%5"],
@@ -9662,6 +9664,7 @@ zoo`.split("\n");
     fresh.result = null;
     fresh.saved = false;
     fresh.discardAsked = null;
+    $("#n-next-mail").href = "https://brc-post.github.io/mail/";
     ["#n-password", "#n-confirm"].forEach((sel) => {
       $(sel).value = "";
     });
@@ -9750,6 +9753,7 @@ zoo`.split("\n");
       $("#n-done-title").textContent = mailbox ? "Your new mailbox key is ready" : "Your new wallet is ready";
       $("#n-note").innerHTML = mailbox ? "This file is your mailbox. To read letters, open <strong>BRC Post</strong>, tap <strong>Your mailbox</strong>, choose <strong>I already have a mailbox</strong> and pick this file; BRC Post can remember it, so next time you only type the password. <strong>BRC Mail</strong> opens with the same file, for letters and chats that arrive by themselves. The address above is public: share it so people can write to you. <strong>Don't send coins to it.</strong>" : "To receive coins, all anyone needs is the address above. To spend from it in the BrowserCoin app later, open this backup in <strong>Restore</strong>: it gives you a wallet file for the app's <strong>Settings &gt; Import key\u2026</strong> Importing replaces the wallet the app has open, so back that one up first.";
       $("#n-next-link").href = mailbox ? "https://brc-post.github.io/" : `https://pb-hash.github.io/brc-pulse/#my=${result.address}`;
+      $("#n-next-mail").href = `https://brc-post.github.io/mail/${mailbox ? `#open=${encodeURIComponent(backupToCompact(result))}` : ""}`;
       show($("#n-next-mail"), mailbox);
       $("#n-next-link").textContent = mailbox ? "Open BRC Post" : "See it on BRC Pulse";
       $("#n-tip").textContent = mailbox ? "Nothing else holds this key. Without the backup and its password, letters sealed to this mailbox can't be opened." : "Nothing else holds this wallet's key. Without the backup and its password, the wallet and anything sent to it are gone.";

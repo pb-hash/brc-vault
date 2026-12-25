@@ -425,7 +425,9 @@
 "Mailbox for BRC Post and BRC Mail": "BRC Post 和 BRC Mail 信箱",
 "This file is your mailbox. To read letters, open {0}, tap {1}, choose {2} and pick this file; BRC Post can remember it, so next time you only type the password. {3} opens with the same file, for letters and chats that arrive by themselves. The address above is public: share it so people can write to you. {4}": "这个文件就是你的信箱。要阅读信件，请打开{0}，点按{1}，选择{2}，然后选中这个文件；BRC Post 可以记住它，下次你只需输入密码。{3} 用同一个文件打开，信件和聊天会自动送达。上面的地址是公开的：把它分享出去，别人就能给你写信。{4}",
 "For letters, chats and signing. Not for coins. (Both can also make one for you.)": "用于信件、聊天和签名。不存放币。（两者也都能帮你创建信箱。）",
-"{0}For letters, chats and signing. Not for coins. (Both can also make one for you.)": "{0}用于信件、聊天和签名。不存放币。（两者也都能帮你创建信箱。）"
+"{0}For letters, chats and signing. Not for coins. (Both can also make one for you.)": "{0}用于信件、聊天和签名。不存放币。（两者也都能帮你创建信箱。）",
+"Open it in BRC Mail": "在 BRC Mail 中打开",
+"Takes the mailbox along, locked with your password": "会带上信箱，并仍用你的密码锁着"
 },
 "p": [
 ["%4 Keep private Locked backup code Useless without your password. Scan it with BRC Vault, or type each line with its check in brackets. Phone camera apps can't read it, on purpose. %5", "%4 请保密 已用密码加密的备份代码 没有你的密码就无法使用。用 BRC Vault 扫描，或逐行输入，每行带上括号里的校验码。手机相机应用读不了它，这是有意设计的。%5"],

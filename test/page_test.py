@@ -687,6 +687,10 @@ process.stdout.write(bc.importWalletJson(readFileSync({json.dumps(str(new_wallet
     mb.keyboard.press("Escape")
     mb.screenshot(path=str(OUT / "8-mailbox-key.png"), full_page=True)
     ok("a new wallet can be made as a mailbox key: its own file name, type and paper code")
+    from urllib.parse import unquote
+    to_mail = mb.locator("#n-next-mail"); expect(to_mail).to_be_visible(); carried = unquote(to_mail.get_attribute("href")); locked = json.loads(mb_file.read_text())
+    assert carried.startswith("https://brc-post.github.io/mail/#open=BRCMBOX1:") and mb_addr.upper() in carried and locked["ciphertext"].upper() in carried and "RIVATE" not in carried.upper(), carried
+    ok("the new mailbox opens in BRC Mail in one tap: only the locked copy travels, after the #")
     mb.click("#tab-restore")
     mb.set_input_files("#r-file", str(mb_file))
     mb.fill("#r-password", PASSWORD); mb.click("#r-unlock")

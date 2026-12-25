@@ -1239,6 +1239,7 @@ function resetNewWallet() {
   fresh.result = null;
   fresh.saved = false;
   fresh.discardAsked = null;
+  $('#n-next-mail').href = 'https://brc-post.github.io/mail/';
   ['#n-password', '#n-confirm'].forEach((sel) => { $(sel).value = ''; });
   $('#n-understand').checked = false;
   $$('input[name="n-purpose"]').forEach((r) => { r.disabled = false; });
@@ -1318,6 +1319,8 @@ $('#n-make').addEventListener('click', async () => {
       : 'To receive coins, all anyone needs is the address above. To spend from it in the BrowserCoin app later, open this backup in <strong>Restore</strong>: it gives you a wallet file for the app\'s <strong>Settings &gt; Import key…</strong> Importing replaces the wallet the app has open, so back that one up first.';
     // The next step, one tap away: see a coin wallet on BRC Pulse (its balance as coins arrive), or use a mailbox in BRC Post.
     $('#n-next-link').href = mailbox ? 'https://brc-post.github.io/' : `https://pb-hash.github.io/brc-pulse/#my=${result.address}`;
+    // The mailbox goes along in the link, still locked with its password, after the # that browsers don't send.
+    $('#n-next-mail').href = `https://brc-post.github.io/mail/${mailbox ? `#open=${encodeURIComponent(core.backupToCompact(result))}` : ''}`;
     show($('#n-next-mail'), mailbox);
     $('#n-next-link').textContent = mailbox ? 'Open BRC Post' : 'See it on BRC Pulse';
     $('#n-tip').textContent = mailbox
