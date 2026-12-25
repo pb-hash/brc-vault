@@ -1,6 +1,6 @@
-// BRC Works language switch: English / 简体中文.
+// BRC Works language switch: English / 简体中文, and Español where a tool has it (BRC Mail).
 //
-// Presentation only. It swaps the words this page shows for their Chinese versions and back.
+// Presentation only. It swaps the words this page shows for their Chinese or Spanish versions and back.
 // It never touches what you type or paste, and never touches keys, addresses, codes, signed
 // messages, letters, file contents, or anything the page saves, copies, signs or sends:
 //   - form fields (input, textarea, select values) are never changed;
@@ -19,30 +19,39 @@ const KEY = 'brcworks:lang';
 
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
-export function createI18n({ dict } = {}) {
+export function createI18n({ dict, more = {} } = {}) {
+  // dict is Chinese, which every tool has. more adds others by their code, such as { es: … }.
+  const BOOKS = {}, dicts = { zh: dict, ...more }, TAG = { en: 'en', zh: 'zh-CN' };
   // Test runs only: a page test may set window.__brcI18nCollect to list phrases that have no
   // translation yet. Nothing on the live page sets it.
   const C = typeof window !== 'undefined' && typeof window.__brcI18nCollect === 'function' ? window.__brcI18nCollect : null;
-  const T = new Map(Object.entries(dict.t || {}));      // English -> Chinese, exact phrases
-  const R = new Map();                                   // Chinese -> English (to undo text the page itself copied around)
-  for (const [en, zh] of T) if (!R.has(zh)) R.set(zh, en);
-  // Phrases with numbers or names in them: "Block #%1 found" -> "已找到区块 #%1".
-  const P = (dict.p || []).map(([src, zh]) => {
-    // %1 stands for any text (itself translated if it is a known phrase); %N1 for a number
-    // (12, 1,280, 0.5); %R1 for text that is shown exactly as it is, such as a file name.
-    const parts = src.split(/(%[NR]?\d)/);
-    let re = '^', lit = '';
-    const order = [];
-    for (const part of parts) {
-      const m = /^%([NR]?\d)$/.exec(part);
-      if (m) { re += m[1][0] === 'N' ? '(-?\\d[\\d,.]*)' : '([\\s\\S]*?)'; order.push(m[1]); } else { re += part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (part.length > lit.length) lit = part; }
-    }
-    return { re: new RegExp(re + '$'), zh, order, lit };
-  });
+  // One book of phrases for each language, made when it is first needed.
+  function book(l) {
+    if (BOOKS[l]) return BOOKS[l];
+    const dict = dicts[l];
+    const T = new Map(Object.entries(dict.t || {}));      // English -> the other language, exact phrases
+    const R = new Map();                                   // and back (to undo text the page itself copied around)
+    for (const [en, zh] of T) if (!R.has(zh)) R.set(zh, en);
+    // Phrases with numbers or names in them: "Block #%1 found" -> "已找到区块 #%1".
+    const P = (dict.p || []).map(([src, zh]) => {
+      // %1 stands for any text (itself translated if it is a known phrase); %N1 for a number
+      // (12, 1,280, 0.5); %R1 for text that is shown exactly as it is, such as a file name.
+      const parts = src.split(/(%[NR]?\d)/);
+      let re = '^', lit = '';
+      const order = [];
+      for (const part of parts) {
+        const m = /^%([NR]?\d)$/.exec(part);
+        if (m) { re += m[1][0] === 'N' ? '(-?\\d[\\d,.]*)' : '([\\s\\S]*?)'; order.push(m[1]); } else { re += part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (part.length > lit.length) lit = part; }
+      }
+      return { re: new RegExp(re + '$'), zh, order, lit };
+    });
+    return (BOOKS[l] = { T, R, P });
+  }
+  let { T, R, P } = book('zh');
 
   let lang = 'en';
   const orig = new WeakMap();      // text node / element -> its English, as the page wrote it
-  const mine = new WeakMap();      // text node -> the Chinese we wrote (so a later change by the page is noticed)
+  const mine = new WeakMap();      // text node -> what we wrote (so a later change by the page is noticed)
   const tplKids = new WeakMap();   // element -> its original child nodes, when translated as a whole sentence
   const tplMade = new WeakMap();   // element -> the child nodes we put in
   const attrOrig = new WeakMap();  // element -> {attr: English}
@@ -89,7 +98,7 @@ export function createI18n({ dict } = {}) {
 
   function doText(node) {
     const cur = node.data;
-    if (lang === 'zh') {
+    if (lang !== 'en') {
       if (mine.get(node) === cur) return;
       const zh = lookup(cur);
       if (zh == null) return;
@@ -132,10 +141,10 @@ export function createI18n({ dict } = {}) {
     if (made) {
       const same = made.length === el.childNodes.length && made.every((n, i) => n === el.childNodes[i]);
       if (!same) { tplMade.delete(el); tplKids.delete(el); }
-      else if (lang === 'zh') return true;
+      else if (lang !== 'en') return true;
       else { el.replaceChildren(...tplKids.get(el)); tplMade.delete(el); tplKids.delete(el); return false; }
     }
-    if (lang !== 'zh') { if (C) { const c = sentence(el); if (c) { lookup(c.key); return true; } } return false; }
+    if (lang === 'en') { if (C) { const c = sentence(el); if (c) { lookup(c.key); return true; } } return false; }
     const s = sentence(el);
     if (!s) return false;
     const zh = lookup(s.key);
@@ -168,7 +177,7 @@ export function createI18n({ dict } = {}) {
       if (!el.hasAttribute(a)) continue;
       const v = el.getAttribute(a);
       let store = attrOrig.get(el);
-      if (lang === 'zh') {
+      if (lang !== 'en') {
         if (store && store[a] && store[a].zh === v) continue;
         const zh = lookup(v);
         if (zh == null) continue;
@@ -186,7 +195,7 @@ export function createI18n({ dict } = {}) {
       }
     }
     if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) {
-      const zh = lang === 'zh' ? lookup(el.value) : back(el.value);
+      const zh = lang !== 'en' ? lookup(el.value) : back(el.value);
       if (zh != null) el.value = zh;
     }
   }
@@ -238,7 +247,7 @@ export function createI18n({ dict } = {}) {
   let titleEn = document.title, lastTitle = document.title, hasZh = false;
   function title() {
     if (document.title !== lastTitle) titleEn = document.title; // the page changed it itself
-    const t = lang === 'zh' ? (lookup(titleEn) ?? titleEn) : titleEn;
+    const t = lang !== 'en' ? (lookup(titleEn) ?? titleEn) : titleEn;
     if (document.title !== t) document.title = t;
     lastTitle = document.title;
   }
@@ -250,12 +259,15 @@ export function createI18n({ dict } = {}) {
       b.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
       b.title = lang === 'zh' ? 'English' : '中文（简体）';
     }
+    for (const b of document.querySelectorAll('[data-lang-set]')) b.hidden = b.dataset.langSet === lang;
   }
 
   function set(next, { save = true } = {}) {
-    lang = next === 'zh' ? 'zh' : 'en';
-    if (lang === 'zh') hasZh = true;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    next = dicts[next] ? next : 'en';
+    if (lang !== 'en' && next !== 'en' && next !== lang) { lang = 'en'; run(() => { walk(document.body); title(); }); } // through English, so nothing is left half way
+    lang = next;
+    if (lang !== 'en') { hasZh = true; ({ T, R, P } = book(lang)); }
+    document.documentElement.lang = TAG[lang] || lang;
     document.documentElement.dataset.lang = lang;
     if (save) { try { localStorage.setItem(KEY, lang); } catch { /* storage blocked: the choice lasts for this visit */ } }
     run(() => { walk(document.body); title(); paintToggle(); });
@@ -265,11 +277,12 @@ export function createI18n({ dict } = {}) {
   function initial() {
     try {
       const q = new URLSearchParams(location.search).get('lang');
-      if (q === 'zh' || q === 'en') return q;
+      if (q === 'en' || Object.hasOwn(dicts, q)) return q;
     } catch { /* no search part */ }
-    try { const s = localStorage.getItem(KEY); if (s === 'zh' || s === 'en') return s; } catch { /* storage blocked */ }
+    try { const s = localStorage.getItem(KEY); if (s === 'en' || Object.hasOwn(dicts, s)) return s; } catch { /* storage blocked */ }
     const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
-    return /^zh\b/i.test(langs[0] || '') ? 'zh' : 'en';
+    const own = String(langs[0] || '').slice(0, 3).toLowerCase().replace(/[^a-z]/g, '');
+    return Object.hasOwn(dicts, own) ? own : 'en';
   }
 
   const listeners = [];
@@ -279,9 +292,11 @@ export function createI18n({ dict } = {}) {
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('[data-lang-toggle]');
       if (b) { e.preventDefault(); set(lang === 'zh' ? 'en' : 'zh'); }
+      const c = e.target.closest && e.target.closest('[data-lang-set]');
+      if (c) { e.preventDefault(); set(c.dataset.langSet); }
     });
     const first = initial();
-    if (first === 'zh') set('zh', { save: false }); else { paintToggle(); if (C) run(() => walk(document.body)); }
+    if (first !== 'en') set(first, { save: false }); else { paintToggle(); if (C) run(() => walk(document.body)); }
   }
 
   return {
@@ -289,7 +304,7 @@ export function createI18n({ dict } = {}) {
     set,
     get lang() { return lang; },
     /** Translate a phrase for code that shows text outside the page (alerts, share sheets). */
-    t: (s) => (lang === 'zh' ? (lookup(s) ?? s) : s),
+    t: (s) => (lang !== 'en' ? (lookup(s) ?? s) : s),
     onChange: (fn) => listeners.push(fn),
   };
 }
