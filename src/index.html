@@ -520,6 +520,9 @@ body.is-previewing { overflow: hidden; }
   .pp-scroll { overflow: visible; padding: 0; }
   .pp-paper { width: auto; min-height: 0; padding: 13mm 14mm; box-shadow: none; border-radius: 0; }
 }
+/* four tools in the switcher: tighter on phones */
+@media (max-width: 26rem) { .family { gap: 0; } .family a, .family .cur { padding: 0 5px; } }
+@media (min-width: 36.01rem) and (max-width: 62rem) { .family a .wordmark { display: none; } }
 </style>
 </head>
 <body>
@@ -535,6 +538,7 @@ body.is-previewing { overflow: hidden; }
           <span class="cur" aria-current="page"><svg viewBox="/*__MARK_VIEW__*/" aria-hidden="true">/*__MARK__*/</svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Vault</span></span></span>
           <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Post, sealed letters, signatures and postmarks"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><rect x="361.5" y="143.9" width="1208.2" height="1208.2" rx="198.7" fill="none" stroke="currentColor" stroke-width="107.8"/><path d="M544.8 430.0L965.6 790.0L1386.4 430.0" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.6" cy="820.0" r="190.0" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Post</span></span></a>
           <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Pulse, the live network dashboard"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><defs><mask id="pvd" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><circle cx="1272.4" cy="800" r="148" fill="#000"/></mask><mask id="pvf" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="2000"><rect width="2000" height="2000" fill="#fff"/><path d="M830.0 470.0 L980.0 1135.0 L1100.0 800.0" fill="none" stroke="#000" stroke-width="192" stroke-miterlimit="6"/></mask></defs><g mask="url(#pvf)"><path d="M965.6 143.9H1371A198.7 198.7 0 0 1 1569.7 342.6V1153.4A198.7 198.7 0 0 1 1371 1352.1H560.2A198.7 198.7 0 0 1 361.5 1153.4V342.6A198.7 198.7 0 0 1 560.2 143.9Z" fill="none" stroke="#5956FD" stroke-width="107.8"/></g><g mask="url(#pvd)" fill="none" stroke-miterlimit="6"><path d="M544.8 800.0 L720.0 800.0 L830.0 470.0 L980.0 1135.0 L1100.0 800.0 L1215.0 800.0" stroke="currentColor" stroke-width="124"/><path d="M544.8 769.0 L697.7 769.0 L835.8 354.7 L986.8 1024.2 L1078.2 769.0 L1215.0 769.0" stroke="currentColor" stroke-width="62.0"/></g><circle cx="1272.4" cy="800" r="114" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Pulse</span></span></a>
+          <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer" aria-label="Open BRC Mail, private letters and chats"><svg aria-hidden="true" viewBox="307.6 90 1316 1316"><path d="M560.2 143.9H1371A198.7 198.7 0 0 1 1569.700 342.600V990A198.700 198.700 0 0 1 1371 1188.700H905L640 1370V1188.700H560.200A198.700 198.700 0 0 1 361.500 990V342.600A198.700 198.700 0 0 1 560.200 143.900Z" fill="none" stroke="currentColor" stroke-width="107.8" stroke-linejoin="round"/><path d="M544.800 380L965.600 700L1386.400 380" fill="none" stroke="currentColor" stroke-width="107.800" stroke-linecap="round" stroke-linejoin="round"/><circle cx="965.600" cy="735" r="170" fill="#5956FD"/></svg><span class="wordmark"><span class="wm-light">BRC</span><span class="wm-bold">Mail</span></span></a>
         </nav>
         <button type="button" class="tb-btn" id="theme" aria-label="Theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="th-half" d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/><circle class="th-full" cx="10" cy="10" r="4" fill="currentColor"/></svg></button>
         <button type="button" class="lang-toggle" data-lang-toggle lang="zh-CN" aria-label="切换到中文" title="中文（简体）">中文</button>
@@ -688,7 +692,7 @@ body.is-previewing { overflow: hidden; }
                 <fieldset class="purpose" id="n-purpose">
                   <legend class="visually-hidden">What's this wallet for?</legend>
                   <label class="purpose-opt"><input type="radio" name="n-purpose" value="coins" checked><span><strong>Holding coins</strong>A new BrowserCoin wallet: savings, a second wallet, a prize pool. To spend from it later, you swap it into the BrowserCoin app, which holds one wallet at a time.</span></label>
-                  <label class="purpose-opt"><input type="radio" name="n-purpose" value="mailbox"><span><strong>Mailbox for BRC Post</strong>Opens sealed letters and signs. Not for coins. (BRC Post can also make one for you.)</span></label>
+                  <label class="purpose-opt"><input type="radio" name="n-purpose" value="mailbox"><span><strong>Mailbox for BRC Post and BRC Mail</strong>For letters, chats and signing. Not for coins. (Both can also make one for you.)</span></label>
                 </fieldset>
               </div>
             </div>
@@ -737,7 +741,7 @@ body.is-previewing { overflow: hidden; }
                   </div>
                   <p class="msg" id="n-saved-msg" role="status" hidden></p>
                   <p class="new-note" id="n-note"></p>
-                  <div class="actions" id="n-next"><a class="btn btn-secondary" id="n-next-link" href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer"></a></div>
+                  <div class="actions" id="n-next"><a class="btn btn-secondary" id="n-next-link" href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer"></a><a class="btn btn-secondary" id="n-next-mail" href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer" hidden>Open BRC Mail</a></div>
                   <ul class="tips">
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Keep at least two copies in different places.</li>
                     <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Store the password separately, for example in a password manager.</li>
@@ -849,7 +853,7 @@ body.is-previewing { overflow: hidden; }
                   <label class="check check-plain"><input type="checkbox" id="r-ok-address"><span>This is the wallet address I expected.</span></label>
                   <label class="check"><input type="checkbox" id="r-ok-replace"><span>I understand that <strong>importing</strong> this file into BrowserCoin replaces the wallet in that browser. That wallet is empty, or I've already exported it.</span></label>
                   <div class="actions"><button type="button" class="btn btn-primary btn-block" id="r-download" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>Download wallet file</button></div>
-                  <div class="actions" id="r-mailbox-row" hidden><a class="btn btn-primary" id="r-open-post" href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Open BRC Post</a><button type="button" class="btn btn-secondary" id="r-save-mailbox">Save the locked mailbox file</button></div>
+                  <div class="actions" id="r-mailbox-row" hidden><a class="btn btn-primary" id="r-open-post" href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Open BRC Post</a><a class="btn btn-secondary" id="r-open-mail" href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer">Open BRC Mail</a><button type="button" class="btn btn-secondary" id="r-save-mailbox">Save the locked mailbox file</button></div>
                   <div class="actions" id="r-reprint-row" hidden><button type="button" class="btn btn-quiet btn-sm" id="r-reprint"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5V3h9v4.5M5.5 14.5h-2v-6a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v6h-2"/><path d="M5.5 11.5h9V17h-9z"/></svg>Print a new paper copy of this backup</button></div>
                   <div class="actions" id="r-to-backup-row" hidden><button type="button" class="btn btn-quiet btn-sm" id="r-to-backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Make a password-protected backup of this wallet</button></div>
                   <details class="disclosure risky" id="r-words-wrap">
@@ -927,7 +931,7 @@ body.is-previewing { overflow: hidden; }
       <span>BRC Vault <span id="app-version">/*__VERSION__*/</span>, build /*__BUILD__*/</span>
       <span>Free and open source under the MIT License</span>
       <div class="works">
-        <p><b>BRC Works:</b> <span aria-current="page">Vault keeps it</span> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Post seals it</a> · <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer">Pulse checks it</a></p>
+        <p><b>BRC Works:</b> <span aria-current="page">Vault keeps it</span> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Post seals it</a> · <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer">Pulse checks it</a> · <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer">Mail delivers it</a></p>
         <p class="rule"><b>The BRC Works rule:</b> only BRC Vault (this page) ever asks for a key that holds coins, and only to back it up on your device, best with Wi-Fi off. If anything else asks for your key, it isn't us.</p>
         <p>Independent tools by <a href="https://github.com/pb-hash" target="_blank" rel="noopener noreferrer">pb-hash</a>. Not part of the official BrowserCoin project. · <a href="https://github.com/pb-hash/brc-vault" target="_blank" rel="noopener noreferrer">Source</a></p>
       </div>

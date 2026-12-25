@@ -1306,7 +1306,7 @@ $('#n-make').addEventListener('click', async () => {
     show($('#n-born'), false);
     setStep('#n-step1', 'done'); setStep('#n-step2', 'done'); setStep('#n-step3', 'done');
     const mailbox = result.type === core.MAILBOX_TYPE;
-    $('#n-sum-purpose').textContent = mailbox ? 'Mailbox for BRC Post' : 'Holding coins';
+    $('#n-sum-purpose').textContent = mailbox ? 'Mailbox for BRC Post and BRC Mail' : 'Holding coins';
     $('#n-step1').dataset.collapsed = '';
     $('#n-step2').dataset.collapsed = '';
     $('#n-step2 .step-sub').hidden = true;
@@ -1314,10 +1314,11 @@ $('#n-make').addEventListener('click', async () => {
     renderAddress($('#n-done-address'), result.address);
     $('#n-done-title').textContent = mailbox ? 'Your new mailbox key is ready' : 'Your new wallet is ready';
     $('#n-note').innerHTML = mailbox
-      ? 'This file is your mailbox. To read letters, open <strong>BRC Post</strong>, tap <strong>Your mailbox</strong>, choose <strong>I already have a mailbox</strong> and pick this file; BRC Post can remember it, so next time you only type the password. The address above is public: share it so people can write to you. <strong>Don\'t send coins to it.</strong>'
+      ? 'This file is your mailbox. To read letters, open <strong>BRC Post</strong>, tap <strong>Your mailbox</strong>, choose <strong>I already have a mailbox</strong> and pick this file; BRC Post can remember it, so next time you only type the password. <strong>BRC Mail</strong> opens with the same file, for letters and chats that arrive by themselves. The address above is public: share it so people can write to you. <strong>Don\'t send coins to it.</strong>'
       : 'To receive coins, all anyone needs is the address above. To spend from it in the BrowserCoin app later, open this backup in <strong>Restore</strong>: it gives you a wallet file for the app\'s <strong>Settings &gt; Import key…</strong> Importing replaces the wallet the app has open, so back that one up first.';
     // The next step, one tap away: see a coin wallet on BRC Pulse (its balance as coins arrive), or use a mailbox in BRC Post.
     $('#n-next-link').href = mailbox ? 'https://brc-post.github.io/' : `https://pb-hash.github.io/brc-pulse/#my=${result.address}`;
+    show($('#n-next-mail'), mailbox);
     $('#n-next-link').textContent = mailbox ? 'Open BRC Post' : 'See it on BRC Pulse';
     $('#n-tip').textContent = mailbox
       ? 'Nothing else holds this key. Without the backup and its password, letters sealed to this mailbox can\'t be opened.'
