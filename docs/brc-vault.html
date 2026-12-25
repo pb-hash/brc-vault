@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- No network access at all: this page cannot load or send anything. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hZ3ZVAjvxA+o3/Tm3lzlVFH190EDhW3dG+PEw3jLYxY='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gshryvATDPtgl8xlZGRrXX8fTW0DDEMGLqR3RknmsKM='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="color-scheme" content="light">
@@ -930,7 +930,7 @@ body.is-previewing { overflow: hidden; }
     </details>
 
     <footer class="site-foot">
-      <span>BRC Vault <span id="app-version">1.3.0</span>, build 859dd954</span>
+      <span>BRC Vault <span id="app-version">1.4.0</span>, build 82c86bca</span>
       <span>Free and open source under the MIT License</span>
       <div class="works">
         <p><b>BRC Works:</b> <span aria-current="page">Vault keeps it</span> · <a href="https://brc-post.github.io/" target="_blank" rel="noopener noreferrer">Post seals it</a> · <a href="https://pb-hash.github.io/brc-pulse/" target="_blank" rel="noopener noreferrer">Pulse checks it</a> · <a href="https://brc-post.github.io/mail/" target="_blank" rel="noopener noreferrer">Mail delivers it</a></p>
@@ -7706,27 +7706,34 @@ zoo`.split("\n");
   var LETTER = /[A-Za-z]/;
   var KEY = "brcworks:lang";
   var norm = (s) => s.replace(/\s+/g, " ").trim();
-  function createI18n({ dict } = {}) {
+  function createI18n({ dict, more = {} } = {}) {
+    const BOOKS = {}, dicts = { zh: dict, ...more }, TAG = { en: "en", zh: "zh-CN" };
     const C2 = typeof window !== "undefined" && typeof window.__brcI18nCollect === "function" ? window.__brcI18nCollect : null;
-    const T = new Map(Object.entries(dict.t || {}));
-    const R = /* @__PURE__ */ new Map();
-    for (const [en, zh] of T) if (!R.has(zh)) R.set(zh, en);
-    const P2 = (dict.p || []).map(([src, zh]) => {
-      const parts = src.split(/(%[NR]?\d)/);
-      let re = "^", lit = "";
-      const order = [];
-      for (const part of parts) {
-        const m = /^%([NR]?\d)$/.exec(part);
-        if (m) {
-          re += m[1][0] === "N" ? "(-?\\d[\\d,.]*)" : "([\\s\\S]*?)";
-          order.push(m[1]);
-        } else {
-          re += part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          if (part.length > lit.length) lit = part;
+    function book(l) {
+      if (BOOKS[l]) return BOOKS[l];
+      const dict2 = dicts[l];
+      const T2 = new Map(Object.entries(dict2.t || {}));
+      const R2 = /* @__PURE__ */ new Map();
+      for (const [en, zh] of T2) if (!R2.has(zh)) R2.set(zh, en);
+      const P3 = (dict2.p || []).map(([src, zh]) => {
+        const parts = src.split(/(%[NR]?\d)/);
+        let re = "^", lit = "";
+        const order = [];
+        for (const part of parts) {
+          const m = /^%([NR]?\d)$/.exec(part);
+          if (m) {
+            re += m[1][0] === "N" ? "(-?\\d[\\d,.]*)" : "([\\s\\S]*?)";
+            order.push(m[1]);
+          } else {
+            re += part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (part.length > lit.length) lit = part;
+          }
         }
-      }
-      return { re: new RegExp(re + "$"), zh, order, lit };
-    });
+        return { re: new RegExp(re + "$"), zh, order, lit };
+      });
+      return BOOKS[l] = { T: T2, R: R2, P: P3 };
+    }
+    let { T, R, P: P2 } = book("zh");
     let lang = "en";
     const orig = /* @__PURE__ */ new WeakMap();
     const mine = /* @__PURE__ */ new WeakMap();
@@ -7772,7 +7779,7 @@ zoo`.split("\n");
     }
     function doText(node) {
       const cur = node.data;
-      if (lang === "zh") {
+      if (lang !== "en") {
         if (mine.get(node) === cur) return;
         const zh = lookup(cur);
         if (zh == null) return;
@@ -7817,7 +7824,7 @@ zoo`.split("\n");
         if (!same) {
           tplMade.delete(el);
           tplKids.delete(el);
-        } else if (lang === "zh") return true;
+        } else if (lang !== "en") return true;
         else {
           el.replaceChildren(...tplKids.get(el));
           tplMade.delete(el);
@@ -7825,7 +7832,7 @@ zoo`.split("\n");
           return false;
         }
       }
-      if (lang !== "zh") {
+      if (lang === "en") {
         if (C2) {
           const c = sentence(el);
           if (c) {
@@ -7869,7 +7876,7 @@ zoo`.split("\n");
         if (!el.hasAttribute(a)) continue;
         const v = el.getAttribute(a);
         let store = attrOrig.get(el);
-        if (lang === "zh") {
+        if (lang !== "en") {
           if (store && store[a] && store[a].zh === v) continue;
           const zh = lookup(v);
           if (zh == null) continue;
@@ -7887,7 +7894,7 @@ zoo`.split("\n");
         }
       }
       if (el.tagName === "INPUT" && (el.type === "button" || el.type === "submit") && el.value) {
-        const zh = lang === "zh" ? lookup(el.value) : back(el.value);
+        const zh = lang !== "en" ? lookup(el.value) : back(el.value);
         if (zh != null) el.value = zh;
       }
     }
@@ -7960,7 +7967,7 @@ zoo`.split("\n");
     let titleEn = document.title, lastTitle = document.title, hasZh = false;
     function title() {
       if (document.title !== lastTitle) titleEn = document.title;
-      const t = lang === "zh" ? lookup(titleEn) ?? titleEn : titleEn;
+      const t = lang !== "en" ? lookup(titleEn) ?? titleEn : titleEn;
       if (document.title !== t) document.title = t;
       lastTitle = document.title;
     }
@@ -7971,11 +7978,23 @@ zoo`.split("\n");
         b.setAttribute("aria-label", lang === "zh" ? "Switch to English" : "\u5207\u6362\u5230\u4E2D\u6587");
         b.title = lang === "zh" ? "English" : "\u4E2D\u6587\uFF08\u7B80\u4F53\uFF09";
       }
+      for (const b of document.querySelectorAll("[data-lang-set]")) b.hidden = b.dataset.langSet === lang;
     }
     function set(next, { save = true } = {}) {
-      lang = next === "zh" ? "zh" : "en";
-      if (lang === "zh") hasZh = true;
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      next = dicts[next] ? next : "en";
+      if (lang !== "en" && next !== "en" && next !== lang) {
+        lang = "en";
+        run(() => {
+          walk(document.body);
+          title();
+        });
+      }
+      lang = next;
+      if (lang !== "en") {
+        hasZh = true;
+        ({ T, R, P: P2 } = book(lang));
+      }
+      document.documentElement.lang = TAG[lang] || lang;
       document.documentElement.dataset.lang = lang;
       if (save) {
         try {
@@ -7998,16 +8017,17 @@ zoo`.split("\n");
     function initial() {
       try {
         const q = new URLSearchParams(location.search).get("lang");
-        if (q === "zh" || q === "en") return q;
+        if (q === "en" || Object.hasOwn(dicts, q)) return q;
       } catch {
       }
       try {
         const s = localStorage.getItem(KEY);
-        if (s === "zh" || s === "en") return s;
+        if (s === "en" || Object.hasOwn(dicts, s)) return s;
       } catch {
       }
       const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-      return /^zh\b/i.test(langs[0] || "") ? "zh" : "en";
+      const own = String(langs[0] || "").slice(0, 3).toLowerCase().replace(/[^a-z]/g, "");
+      return Object.hasOwn(dicts, own) ? own : "en";
     }
     const listeners = [];
     function start() {
@@ -8019,9 +8039,14 @@ zoo`.split("\n");
           e.preventDefault();
           set(lang === "zh" ? "en" : "zh");
         }
+        const c = e.target.closest && e.target.closest("[data-lang-set]");
+        if (c) {
+          e.preventDefault();
+          set(c.dataset.langSet);
+        }
       });
       const first = initial();
-      if (first === "zh") set("zh", { save: false });
+      if (first !== "en") set(first, { save: false });
       else {
         paintToggle();
         if (C2) run(() => walk(document.body));
@@ -8034,7 +8059,7 @@ zoo`.split("\n");
         return lang;
       },
       /** Translate a phrase for code that shows text outside the page (alerts, share sheets). */
-      t: (s) => lang === "zh" ? lookup(s) ?? s : s,
+      t: (s) => lang !== "en" ? lookup(s) ?? s : s,
       onChange: (fn) => listeners.push(fn)
     };
   }

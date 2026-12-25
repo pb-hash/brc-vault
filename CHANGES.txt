@@ -4,6 +4,13 @@ Version numbers: last number for fixes and wording, middle number for new
 features, first number for changes to file formats or the security model.
 Test builds carry "-test.N" and are never published.
 
+1.4.0 (Dec 24, 2026)
+  - BRC Mail is in the switcher and at the foot of the page.
+  - A mailbox made or restored here can be opened in BRC Mail with one tap. The
+    link holds the mailbox still locked with your password. It is for mailbox
+    keys only: a key that holds coins never leaves this page.
+  - Nothing about wallets or how a backup is locked has changed.
+
 1.3.0 (Dec 24, 2026)
   - Only test it: in Restore, check that a backup really opens with your
     password without restoring anything. The key is compared with the address,
